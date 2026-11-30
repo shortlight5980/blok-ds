@@ -25,6 +25,10 @@
   --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
 
   --content-width: 42rem;
+  --project-copy-width: 45rem;
+  --project-stage-width: 60rem;
+  --project-border: color-mix(in srgb, var(--fg) 48%, var(--bg));
+  --project-selected: color-mix(in srgb, var(--accent) 9%, var(--bg));
 }
 
 :root[data-theme='dark'] {
@@ -824,4 +828,110 @@ main {
   * {
     transition: none !important;
   }
+}
+
+.site--wide {
+  max-width: calc(var(--project-stage-width) + 3rem);
+  padding-top: 0;
+}
+
+.site--wide main {
+  margin-top: clamp(1.75rem, 5vw, 3.75rem);
+}
+
+.site--wide .site-footer {
+  width: 100%;
+  max-width: var(--project-copy-width);
+  margin-inline: auto;
+}
+
+.site--wide [hidden] {
+  display: none !important;
+}
+
+.project-stage {
+  padding: clamp(0.75rem, 3vw, 1.5rem);
+  border: 1px solid var(--rule);
+  border-radius: 0.6rem;
+  background: var(--code-bg);
+}
+
+.stage-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.stage-heading h3 {
+  margin: 0;
+  font: 600 1rem/1.4 var(--serif);
+}
+
+.stage-button {
+  min-height: 2.6rem;
+  padding: 0.3rem 0.65rem;
+  border: 1px solid var(--project-border);
+  border-radius: 0.3rem;
+  background: var(--bg);
+  color: var(--fg);
+  font: 0.85rem/1.45 var(--sans);
+  cursor: pointer;
+}
+
+.stage-button:hover,
+.stage-button--accent,
+.stage-button[aria-pressed='true'],
+.stage-button[aria-selected='true'] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.stage-button[aria-pressed='true'],
+.stage-button[aria-selected='true'] {
+  background: var(--project-selected);
+  font-weight: 600;
+}
+
+.stage-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.project-evidence {
+  width: 100%;
+  max-width: var(--project-copy-width);
+  margin: 0.8rem auto 0;
+  font-size: 0.88rem;
+}
+
+.project-evidence summary {
+  width: fit-content;
+  padding-block: 0.25rem;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.project-evidence figure {
+  margin: 0.85rem 0 1.25rem;
+}
+
+.project-evidence img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+}
+
+.project-evidence figcaption {
+  margin-top: 0.4rem;
+  color: var(--muted);
+}
+
+.project-evidence a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }

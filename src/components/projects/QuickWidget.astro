@@ -1,0 +1,181 @@
+---
+import { url } from '../../lib/site';
+import { materialSource } from '../../lib/projects';
+import counterHtml from './counter.html?raw';
+
+const prompt = '做一个带加减按钮的极简计数器';
+const screenshots = [
+  { file: 'quickwidget-workbench.png', caption: '本机工作台空态' },
+  { file: 'quickwidget-preview-fixture.png', caption: '计数器预览 · 本地运行 · 模拟模型响应' },
+  { file: 'quickwidget-code-fixture.png', caption: '计数器代码 · 本地运行 · 模拟模型响应' },
+];
+---
+
+<div class="project-stage" data-workbench>
+  <header class="stage-heading">
+    <h3>模拟工作台</h3>
+    <span class="stage-note">本地运行 · 模拟模型响应</span>
+  </header>
+  <div class="workbench" data-demo>
+    <div class="controls">
+      <div class="versions" role="group" aria-label="工作台状态" data-versions hidden>
+        <button type="button" class="stage-button" data-version="0" aria-pressed="true">空态工作台</button>
+        <button type="button" class="stage-button" data-version="1" aria-pressed="false">模拟示例：极简计数器</button>
+      </div>
+      <p class="prompt"><strong>预设 Prompt</strong><br />{prompt}</p>
+      <p class="history" aria-label="版本记录">v0 空态 → v1 计数器已生成</p>
+    </div>
+    <div class="workspace">
+      <div class="toolbar" data-toolbar hidden>
+        <div class="switch" role="tablist" aria-label="展示方式">
+          <button type="button" class="stage-button" role="tab" id="preview-tab" aria-controls="preview-panel" aria-selected="true">预览</button>
+          <button type="button" class="stage-button" role="tab" id="code-tab" aria-controls="code-panel" aria-selected="false">代码</button>
+        </div>
+        <div class="switch" role="group" aria-label="预览视口" data-viewports>
+          <button type="button" class="stage-button" data-viewport="desktop" aria-pressed="true">桌面</button>
+          <button type="button" class="stage-button" data-viewport="mobile" aria-pressed="false">手机</button>
+        </div>
+      </div>
+      <div id="preview-panel" role="tabpanel" aria-labelledby="preview-tab" hidden>
+        <p class="empty-preview" data-empty-preview>当前没有组件。选择“模拟示例：极简计数器”载入预设示例。</p>
+        <div class="preview-surface" data-preview data-size="desktop" hidden>
+          <iframe title="极简计数器预览" sandbox="allow-scripts"></iframe>
+        </div>
+      </div>
+      <div id="code-panel" role="tabpanel" aria-labelledby="code-tab">
+        <p class="empty-preview" data-empty-code hidden>当前没有组件代码。</p>
+        <div data-code-result>
+          <div class="code-tools">
+            <button type="button" class="stage-button" data-copy hidden>复制代码</button>
+            <span role="status" data-copy-status></span>
+          </div>
+          <pre tabindex="0" aria-label="极简计数器单文件 HTML"><code data-source>{counterHtml}</code></pre>
+        </div>
+      </div>
+      <noscript><p class="stage-note">启用 JavaScript 后可切换版本和视口，并操作预览中的计数器。</p></noscript>
+    </div>
+  </div>
+</div>
+<details class="project-evidence">
+  <summary>对比实拍截图</summary>
+  {screenshots.map(({ file, caption }) => (
+    <figure>
+      <img src={url(`/project-assets/${file}`)} alt={caption} width="1440" height="900" loading="lazy" decoding="async" />
+      <figcaption>{caption}。来源为 <a href={materialSource}>Issue #57 项目素材包</a>。</figcaption>
+    </figure>
+  ))}
+</details>
+
+<script>
+  const stage = document.querySelector('[data-workbench]');
+  if (stage) {
+    const versions = [...stage.querySelectorAll<HTMLButtonElement>('[data-version]')];
+    const tabs = [...stage.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const viewports = [...stage.querySelectorAll<HTMLButtonElement>('[data-viewport]')];
+    const viewportGroup = stage.querySelector<HTMLElement>('[data-viewports]')!;
+    const preview = stage.querySelector<HTMLElement>('[data-preview]')!;
+    const frame = preview.querySelector('iframe')!;
+    const emptyPreview = stage.querySelector<HTMLElement>('[data-empty-preview]')!;
+    const emptyCode = stage.querySelector<HTMLElement>('[data-empty-code]')!;
+    const codeResult = stage.querySelector<HTMLElement>('[data-code-result]')!;
+    const source = stage.querySelector('[data-source]')!.textContent ?? '';
+    const copy = stage.querySelector<HTMLButtonElement>('[data-copy]')!;
+    const status = stage.querySelector<HTMLElement>('[data-copy-status]')!;
+    let version = 0;
+    let copyRequest = 0;
+
+    function showTab(selected: HTMLButtonElement) {
+      tabs.forEach((tab) => {
+        const current = tab === selected;
+        tab.setAttribute('aria-selected', String(current));
+        document.getElementById(tab.getAttribute('aria-controls')!)!.hidden = !current;
+      });
+      viewportGroup.hidden = selected.id !== 'preview-tab';
+    }
+
+    function showVersion(next: number) {
+      if (version !== next) {
+        if (next === 1) frame.srcdoc = source;
+        else frame.removeAttribute('srcdoc');
+      }
+      version = next;
+      versions.forEach((button, i) => button.setAttribute('aria-pressed', String(i === version)));
+      preview.hidden = version === 0;
+      emptyPreview.hidden = version === 1;
+      emptyCode.hidden = version === 1;
+      codeResult.hidden = version === 0;
+      copyRequest++;
+      status.textContent = '';
+    }
+
+    versions.forEach((button, index) => button.addEventListener('click', () => showVersion(index)));
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => showTab(tab));
+      tab.addEventListener('keydown', (event) => {
+        let next: HTMLButtonElement;
+        switch (event.key) {
+          case 'ArrowLeft':
+          case 'ArrowRight': next = tabs[1 - index]; break;
+          case 'Home': next = tabs[0]; break;
+          case 'End': next = tabs[tabs.length - 1]; break;
+          default: return;
+        }
+        event.preventDefault();
+        showTab(next);
+        next.focus();
+      });
+    });
+    viewports.forEach((button) => button.addEventListener('click', () => {
+      preview.dataset.size = button.dataset.viewport;
+      viewports.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+    }));
+    copy.addEventListener('click', async () => {
+      const request = ++copyRequest;
+      status.textContent = '';
+      let message: string;
+      try {
+        await navigator.clipboard.writeText(source);
+        message = '代码已复制。';
+      } catch {
+        message = '复制失败，请选中代码后手动复制。';
+      }
+      if (request === copyRequest) status.textContent = message;
+    });
+
+    showVersion(0);
+    showTab(tabs[0]);
+    stage.querySelectorAll<HTMLElement>('[data-versions], [data-toolbar], [data-copy]').forEach((item) => { item.hidden = false; });
+  }
+</script>
+
+<style>
+  .workbench { display: grid; grid-template-columns: minmax(0, 13rem) minmax(0, 1fr); border: 1px solid var(--project-border); border-radius: 0.45rem; background: var(--bg); }
+  .controls { min-width: 0; padding: 0.9rem; border-inline-end: 1px solid var(--project-border); }
+  .versions { display: grid; gap: 0.4rem; }
+  .versions button { text-align: start; }
+  .prompt, .history { margin: 0.75rem 0 0; font-size: 0.82rem; color: var(--muted); }
+  .prompt strong { color: var(--fg); }
+  .history { padding-top: 0.75rem; border-top: 1px solid var(--rule); }
+  .workspace { min-width: 0; }
+  .toolbar, .code-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.4rem; padding: 0.5rem; border-bottom: 1px solid var(--project-border); }
+  .switch { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .empty-preview { display: grid; place-items: center; min-height: 18rem; margin: 0; padding: 1rem; color: var(--muted); text-align: center; font-size: 0.9rem; }
+  .preview-surface { display: grid; place-items: center; padding: 0.75rem; background: var(--code-bg); }
+  iframe { display: block; width: 100%; height: 18rem; border: 1px solid var(--project-border); border-radius: 0.25rem; background: var(--bg); }
+  [data-size='mobile'] iframe { width: min(100%, 22rem); height: 22rem; }
+  .code-tools:has([data-copy][hidden]) { display: none; }
+  [data-copy-status] { color: var(--muted); font-size: 0.82rem; }
+  pre { max-height: 21rem; margin: 0; padding: 0.8rem; overflow: auto; background: var(--code-bg); font: 0.8rem/1.65 var(--mono); }
+  code { font-family: inherit; }
+  noscript p { padding: 0 0.8rem; }
+  @media (max-width: 620px) {
+    .workbench { grid-template-columns: minmax(0, 1fr); }
+    .controls { padding: 0.65rem; border-inline-end: 0; border-bottom: 1px solid var(--project-border); }
+    .versions { display: flex; flex-wrap: wrap; }
+    .prompt, .history { margin-top: 0.4rem; }
+    .prompt br { display: none; }
+    .prompt strong { margin-inline-end: 0.35rem; }
+    .history { padding-top: 0.35rem; }
+    .preview-surface { padding: 0.4rem; }
+  }
+</style>

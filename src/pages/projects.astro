@@ -1,0 +1,99 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
+import CodeMind from '../components/projects/CodeMind.astro';
+import QuickWidget from '../components/projects/QuickWidget.astro';
+import { projects } from '../lib/projects';
+import { url } from '../lib/site';
+---
+
+<BaseLayout title="项目" description="CodeMind 文档架构演练与 QuickWidget 本地模拟工作台。" wide>
+  <header class="projects-header" slot="header" data-project-header>
+    <a class="back-link" href={url('/')}>← 返回博客</a>
+    <nav aria-label="项目章节">
+      {projects.map((project, index) => (
+        <a href={`#${project.id}`} data-chapter>
+          <span class="chapter-index" aria-hidden="true">0{index + 1}</span> {project.name}
+        </a>
+      ))}
+    </nav>
+    <ThemeToggle />
+  </header>
+
+  <h1 class="project-copy projects-title">项目</h1>
+  {projects.map((project, index) => (
+    <section class="project" id={project.id} aria-labelledby={`${project.id}-title`} data-project tabindex="-1">
+      <header class="project-copy project-intro">
+        <p class="project-meta"><span class="chapter-index" aria-label={`第 ${index + 1} 章，共 ${projects.length} 章`}>0{index + 1} / 0{projects.length}</span> {project.status}</p>
+        <h2 id={`${project.id}-title`}>{project.name}</h2>
+        <p>{project.summary}</p>
+      </header>
+      {project.id === 'codemind' ? <CodeMind /> : <QuickWidget />}
+    </section>
+  ))}
+  <p class="project-copy back-to-articles"><a href={url('/#articles')}>← 返回文章</a></p>
+</BaseLayout>
+
+<script>
+  const header = document.querySelector('[data-project-header]');
+  if (header) {
+    const sections = [...document.querySelectorAll<HTMLElement>('[data-project]')];
+    const links = [...header.querySelectorAll<HTMLAnchorElement>('[data-chapter]')];
+    let frame = 0;
+
+    function updateChapter() {
+      frame = 0;
+      const next = sections[1];
+      const threshold = Number.parseFloat(getComputedStyle(next).scrollMarginTop) + 2;
+      const atBottom = window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      const current = next.getBoundingClientRect().top <= threshold || atBottom ? next : sections[0];
+      links.forEach((link) => {
+        if (link.hash === `#${current.id}`) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    }
+
+    function scheduleUpdate() {
+      if (!frame) frame = requestAnimationFrame(updateChapter);
+    }
+
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate);
+    new ResizeObserver(scheduleUpdate).observe(document.body);
+    updateChapter();
+    scheduleUpdate();
+  }
+
+  document.querySelectorAll<HTMLAnchorElement>('.site--wide a').forEach((link) => {
+    link.addEventListener('keydown', (event) => {
+      if (event.key !== ' ') return;
+      event.preventDefault();
+      if (!event.repeat) link.click();
+    });
+  });
+</script>
+
+<style>
+  .project-copy { width: 100%; max-width: var(--project-copy-width); margin-inline: auto; }
+  .projects-header { position: sticky; top: 0; z-index: 2; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 0.75rem; padding: 0.75rem 0; border-bottom: 1px solid var(--rule); background: var(--bg); font-size: 0.85rem; }
+  .projects-header nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.15rem 1rem; }
+  .projects-header a { padding-block: 0.2rem; }
+  .projects-header :global(.theme-toggle) { justify-self: end; }
+  .projects-header a[aria-current] { color: var(--accent); text-decoration: underline; text-underline-offset: 0.28em; }
+  .back-link { justify-self: start; }
+  .chapter-index { font: 0.78rem/1.5 var(--mono); }
+  .projects-title { margin-block: 0 1.75rem; font: 600 1.1rem/1.5 var(--serif); }
+  .project { scroll-margin-top: 5.5rem; }
+  .project + .project { margin-top: clamp(4rem, 10vw, 8rem); padding-top: 2rem; border-top: 1px solid var(--rule); }
+  .project-intro { margin-bottom: 1.5rem; }
+  .project-intro h2 { margin: 0.25rem 0 0.4rem; font: 600 clamp(2.5rem, 7vw, 4.25rem)/1.12 var(--serif); }
+  .project-intro p { margin: 0; }
+  .project-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.75rem; color: var(--muted); font-size: 0.85rem; }
+  .back-to-articles { margin-block: 3rem 0; }
+  .back-to-articles a { color: var(--accent); text-decoration: underline; text-underline-offset: 0.2em; }
+  @media (max-width: 620px) {
+    .projects-header { grid-template-columns: 1fr auto; gap: 0.2rem 0.6rem; }
+    .projects-header nav { grid-row: 2; grid-column: 1 / -1; justify-content: start; }
+    .project { scroll-margin-top: 6.5rem; }
+  }
+</style>

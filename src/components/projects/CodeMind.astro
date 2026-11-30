@@ -1,0 +1,183 @@
+---
+import { url } from '../../lib/site';
+import { materialSource } from '../../lib/projects';
+
+const nodes = [
+  {
+    stack: 'Vue 3 + TypeScript',
+    role: '提问与展示',
+    duty: '接收开发者的问题，按文档设计逐步呈现回答与来源。',
+    input: '代码库问题、返回的回答与来源。',
+    output: '提交问题、流式展示与参考文件定位。',
+  },
+  {
+    stack: 'Java · Spring Boot',
+    role: '会话与转发',
+    duty: '管理会话和消息，将问题转交 Python 服务。',
+    input: '客户端提交的问题与会话上下文。',
+    output: '转发检索请求，将回答流传回客户端。',
+  },
+  {
+    stack: 'Python · FastAPI',
+    role: '检索与回答',
+    duty: '检索相关代码片段，由 Agent 辅助组织带来源的回答。',
+    input: '服务转发的代码库问题。',
+    output: '回答内容与参考文件来源。',
+  },
+];
+const steps = [
+  '提出代码库问题', '服务管理会话并转发', '检索相关代码并组织带来源回答', '流式展示与参考文件定位',
+];
+---
+
+<div class="project-stage" data-codemind>
+  <header class="stage-heading">
+    <h3>文档设计 · 架构流转示意</h3>
+    <button class="stage-button stage-button--accent" type="button" data-run hidden>模拟提问链路</button>
+  </header>
+  <ol class="architecture" aria-label="架构节点">
+    {nodes.map((node, i) => (
+      <li>
+        <div class="node" data-node-label><span>{node.stack}</span><strong>{node.role}</strong></div>
+        <button class="node" type="button" data-node aria-pressed="false" aria-controls={`node-detail-${i}`} hidden>
+          <span>{node.stack}</span><strong>{node.role}</strong>
+        </button>
+      </li>
+    ))}
+  </ol>
+  <ol class="flow" aria-label="文档设计链路">
+    {steps.map((step) => <li data-step>{step}</li>)}
+  </ol>
+  <div class="node-details" aria-live="polite" aria-atomic="true">
+    {nodes.map((node, i) => (
+      <dl id={`node-detail-${i}`} data-detail aria-label={node.role}>
+        <div><dt>职责</dt><dd>{node.duty}</dd></div>
+        <div><dt>输入</dt><dd>{node.input}</dd></div>
+        <div><dt>输出</dt><dd>{node.output}</dd></div>
+      </dl>
+    ))}
+  </div>
+  <p class="stage-note">当前资料仅含文档，未提供可核验运行截图</p>
+</div>
+<details class="project-evidence">
+  <summary>查看原架构图</summary>
+  <figure>
+    <img src={url('/project-assets/codemind-documented-architecture.png')} alt="CodeMind 文档架构示意，从客户端经会话服务到检索与生成服务" width="1200" height="465" loading="lazy" decoding="async" />
+    <figcaption>按项目文档整理的架构示意。来源为 <a href={materialSource}>Issue #57 项目素材包</a>。</figcaption>
+  </figure>
+</details>
+
+<script>
+  const stage = document.querySelector('[data-codemind]');
+  if (stage) {
+    const nodes = [...stage.querySelectorAll<HTMLButtonElement>('[data-node]')];
+    const details = [...stage.querySelectorAll<HTMLElement>('[data-detail]')];
+    const steps = [...stage.querySelectorAll('[data-step]')];
+    const run = stage.querySelector<HTMLButtonElement>('[data-run]')!;
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    let timer: number | undefined;
+    let running = false;
+
+    function selectNode(index: number) {
+      nodes.forEach((node, i) => node.setAttribute('aria-pressed', String(i === index)));
+      details.forEach((detail, i) => { detail.hidden = i !== index; });
+    }
+
+    function showStep(index: number) {
+      steps.forEach((step, i) => {
+        if (i === index) step.setAttribute('aria-current', 'step');
+        else step.removeAttribute('aria-current');
+      });
+    }
+
+    function stop() {
+      window.clearTimeout(timer);
+      running = false;
+    }
+
+    function play(index: number) {
+      selectNode(index % nodes.length);
+      showStep(index);
+      if (index < steps.length - 1) timer = window.setTimeout(() => play(index + 1), 1050);
+      else stop();
+    }
+
+    run.addEventListener('click', () => {
+      stop();
+      if (reducedMotion.matches) {
+        play(steps.length - 1);
+      } else {
+        running = true;
+        play(0);
+      }
+    });
+    reducedMotion.addEventListener('change', (event) => {
+      if (event.matches && running) {
+        stop();
+        play(steps.length - 1);
+      }
+    });
+    nodes.forEach((node, index) => {
+      node.hidden = false;
+      node.addEventListener('click', () => {
+        stop();
+        selectNode(index);
+        showStep(-1);
+      });
+    });
+    stage.querySelectorAll<HTMLElement>('[data-node-label]').forEach((label) => { label.hidden = true; });
+    selectNode(0);
+    run.hidden = false;
+  }
+</script>
+
+<style>
+  .architecture, .flow { list-style: none; padding: 0; }
+  .architecture { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; margin: 0; }
+  .architecture li { position: relative; }
+  .architecture li:not(:last-child)::after {
+    content: '→';
+    position: absolute;
+    top: 50%;
+    left: 100%;
+    width: 2.5rem;
+    color: var(--accent);
+    text-align: center;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+  .node {
+    display: grid;
+    align-content: center;
+    gap: 0.2rem;
+    width: 100%;
+    min-height: 6rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--project-border);
+    border-radius: 0.4rem;
+    background: var(--bg);
+    color: var(--fg);
+    font: inherit;
+    text-align: left;
+  }
+  button.node { cursor: pointer; transition: background-color 180ms ease, border-color 180ms ease; }
+  .node span { color: var(--muted); font: 0.77rem/1.5 var(--mono); }
+  .node strong { font: 600 1.05rem/1.5 var(--serif); }
+  button.node:hover, button[aria-pressed='true'] { border-color: var(--accent); }
+  button[aria-pressed='true'] { background: var(--project-selected); }
+  .architecture li:has(button[aria-pressed='true'])::after { font-weight: 700; }
+  .flow { display: flex; flex-wrap: wrap; gap: 0.25rem; margin: 1rem 0; color: var(--muted); font-size: 0.8rem; }
+  .flow li:not(:last-child)::after { content: ' → '; }
+  .flow [aria-current] { color: var(--accent); font-weight: 700; text-decoration: underline; text-underline-offset: 0.2em; }
+  dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem 1rem; margin: 0; padding: 0.75rem 0; border-top: 1px solid var(--project-border); }
+  dt { font-weight: 600; }
+  dd { margin: 0; color: var(--muted); }
+  dl { font-size: 0.9rem; }
+  @media (max-width: 620px) {
+    .architecture { grid-template-columns: 1fr; gap: 1.35rem; }
+    .node { min-height: 3.65rem; padding-block: 0.35rem; }
+    .architecture li:not(:last-child)::after { content: '↓'; top: 100%; left: 0; width: 100%; line-height: 1.35rem; transform: none; }
+    dl { grid-template-columns: 1fr; gap: 0.35rem; }
+    dl div { display: grid; grid-template-columns: 2.5rem 1fr; gap: 0.25rem; }
+  }
+</style>

@@ -7,7 +7,7 @@
 
 ## 1. 摘要
 
-`blok-ds` 是维护者的个人博客。站点由 Astro 在构建时生成纯静态文件：文章是仓库里的 Markdown，首页、文章页、RSS 与 404 预渲染为 HTML，产物发布到 `gh-pages` 分支；启用 Pages 后由 GitHub Pages 托管。正文和代码在禁用 JavaScript 时仍可阅读，视觉上以排版、留白与克制的颜色为主。
+`blok-ds` 是维护者的个人博客。站点由 Astro 在构建时生成纯静态文件：文章是仓库里的 Markdown，首页、项目页、文章页、RSS 与 404 预渲染为 HTML，产物发布到 `gh-pages` 分支；启用 Pages 后由 GitHub Pages 托管。正文和代码在禁用 JavaScript 时仍可阅读，视觉上以排版、留白与克制的颜色为主。
 
 本次初始化提供可运行的骨架：一篇示例文章、首页列表、文章详情、RSS、404、全站样式、`gh-pages` 初始产物，以及 `.agents/` 下的协作与设计文档。
 
@@ -35,7 +35,7 @@
 | 内容 | Markdown 文章存放在仓库；无外部内容源 |
 | 展示 | 简洁、留白、解释性文字少；桌面与移动端都可读 |
 | 部署 | 构建产物发布到 `gh-pages` 分支；启用 Pages 后由 GitHub Pages 托管 |
-| 运行环境 | 静态 HTML/CSS；仅文章页加载代码块复制脚本 |
+| 运行环境 | 静态 HTML/CSS；原生脚本用于主题切换、首页背景、文章代码复制及项目演示 |
 | 路径 | 项目站点可能位于 `/<repo>/` 子路径，链接与资源必须适配 base path |
 | 可访问性 | 语义化结构、键盘可操作、焦点可见、对比度足够 |
 | 隐私 | 不集成统计/评论等外部脚本；不把私有数据写入仓库 |
@@ -121,7 +121,8 @@ GitHub Pages
 │   │   └── _images/<slug>/        文章正文与列表图片
 │   ├── layouts/BaseLayout.astro   全站 HTML 壳、meta、页头页脚
 │   ├── pages/
-│   │   ├── index.astro            文章列表
+│   │   ├── index.astro            精选项目与文章列表
+│   │   ├── projects.astro         项目展示
 │   │   ├── posts/[...slug].astro  文章详情（getStaticPaths）
 │   │   ├── rss.xml.js             RSS 2.0
 │   │   ├── sitemap.xml.ts         XML 站点地图
@@ -176,7 +177,8 @@ Markdown 代码块在构建时显示作者标注的语言，省略未标注块�
 
 | 路由 | 内容 | 生成方式 |
 | --- | --- | --- |
-| `/` | 文章列表（标题、日期、可选摘要和配图，按日期倒序） | `index.astro` |
+| `/` | 精选项目与文章列表（标题、日期、可选摘要和配图，按日期倒序） | `index.astro` |
+| `/projects/` | CodeMind 文档架构演练与 QuickWidget 模拟工作台 | `projects.astro` |
 | `/posts/<slug>/` | 文章正文 | `getStaticPaths` 预渲染 |
 | `/rss.xml` | RSS 2.0 | 构建时生成 |
 | `/sitemap.xml` | XML 站点地图（首页与已发布文章） | 构建时生成 |
@@ -186,7 +188,8 @@ Markdown 代码块在构建时显示作者标注的语言，省略未标注块�
 视觉结构：
 
 - 页头：目录页（首页）与 404 显示站点名、站点简介与「文章 / RSS」；文章页不显示站点页头。
-- 首页：文章标题与日期，按日期倒序，条目之间用 1px `--rule` 分隔线隔开。非空 `description` 在标题与日期下方显示为摘要，最多两行，超出截断；缺少摘要时保持原有条目间距。设置 `listImage` 的条目在右侧等比显示一张图片，窄屏时发布日期排在标题下方。Astro 在构建时生成适配 base path 的图片 URL 与宽高属性。无卡片、无分页（文章量增长后再评估）。
+- 首页：精选项目链接分别指向 `/projects/#codemind` 与 `/projects/#quickwidget`。文章标题与日期，按日期倒序，条目之间用 1px `--rule` 分隔线隔开。非空 `description` 在标题与日期下方显示为摘要，最多两行，超出截断；缺少摘要时保持原有条目间距。设置 `listImage` 的条目在右侧等比显示一张图片，窄屏时发布日期排在标题下方。Astro 在构建时生成适配 base path 的图片 URL 与宽高属性。文章列表无卡片、无分页（文章量增长后再评估）。
+- 项目页：约 720px 文字版心、960px 舞台与章节导航。交互使用原生脚本，静态文字与证据在禁用 JavaScript 时仍可阅读。QuickWidget 单文件示例源自 Issue #57 的代码截图，预览在隔离的 iframe 中执行同一份 HTML。
 - 文章页在正文前显示标题、发布日期、可选的「更新于」及日期、作者署名和「返回首页」链接。正文至少有三个二级 Markdown 标题时，按原顺序显示目录，链接复用 Markdown 渲染生成的锚点。宽屏下目录位于正文左侧，断点见 §9.4。正文末尾按首页倒序文章列表显示可用的上一篇和下一篇链接，并保留返回列表入口。
 - 页脚：版权年份 + RSS。
 - 初版不设「关于」页；需要时按维护者提供的内容新增。
@@ -332,7 +335,7 @@ pnpm preview   # 预览 dist/
 - 首页和文章页共用 `public/og-image.png`（1200 × 630）。`og:image` 使用 `SITE` 和部署子路径生成绝对 URL。
 - `html lang="zh-CN"`。
 - RSS 输出全部已发布文章，包含标题、链接、取自发布日期的 `<pubDate>` 和可选描述；`<language>zh-CN</language>`。
-- Sitemap 输出首页和全部已发布文章，链接使用 `SITE` 与 `BASE_PATH` 生成正式绝对地址；文章为空时仍输出有效 XML。
+- Sitemap 输出首页、项目页和全部已发布文章，链接使用 `SITE` 与 `BASE_PATH` 生成正式绝对地址；文章为空时仍输出有效 XML。
 - `robots.txt` 输出项目路径下的爬虫规则与正式 sitemap 地址。标准爬虫从站点域名根路径 `/robots.txt` 获取规则，项目站点构建产物中的 `/<repo>/robots.txt` 只能通过其 URL 直接访问，不参与域名根 robots 规则发现；sitemap 可由域名根文件声明或直接提交给搜索引擎。
 - 默认不引入统计脚本；访问分析如有需要由维护者决定并单独评估隐私影响。
 

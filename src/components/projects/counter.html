@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>极简计数器</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #f8f5ef;
+      color: #29251f;
+      font: 16px system-ui, sans-serif;
+    }
+    .counter {
+      text-align: center;
+      width: min(85%, 325px);
+      padding: 34px 25px;
+      border: 1px solid #e3d9ca;
+      border-radius: 14px;
+      background: #fffdf8;
+    }
+    h1 { margin: 0; font-size: 24px; }
+    #count { display: block; font: 58px Georgia, serif; margin: 21px; }
+    button {
+      width: 55px;
+      height: 44px;
+      margin: 0 6px;
+      border: 1px solid #d9cbbc;
+      border-radius: 6px;
+      background: #fffdf8;
+      font-size: 22px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <main class="counter">
+    <h1>极简计数器</h1>
+    <output id="count" aria-live="polite">0</output>
+    <button id="minus" aria-label="减少">−</button>
+    <button id="plus" aria-label="增加">+</button>
+  </main>
+  <script>
+    const count = document.getElementById('count');
+    for (const [id, step] of [['minus', -1], ['plus', 1]]) {
+      document.getElementById(id).addEventListener('click', () => {
+        count.textContent = Number(count.textContent) + step;
+      });
+    }
+  </script>
+</body>
+</html>

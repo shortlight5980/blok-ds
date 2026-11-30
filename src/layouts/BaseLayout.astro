@@ -13,6 +13,7 @@ interface Props {
   home?: boolean;
   /** 文章页隐藏站点页头，直接从文章标题开始。 */
   header?: boolean;
+  wide?: boolean;
 }
 
 const {
@@ -22,6 +23,7 @@ const {
   type = 'website',
   home = false,
   header = true,
+  wide = false,
 } = Astro.props;
 const pageTitle = title ? `${title} · ${SITE_TITLE}` : SITE_TITLE;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
@@ -66,23 +68,25 @@ const ogImageUrl = new URL(url('/og-image.png'), Astro.site ?? Astro.url);
   </head>
   <body>
     <slot name="page-background" />
-    <div class:list={{ site: true, 'site--no-header': !header, 'site--home': home }}>
+    <div class:list={{ site: true, 'site--no-header': !header, 'site--home': home, 'site--wide': wide }}>
       {header ? (
-        <header class="site-header">
-          <div class="site-identity">
-            {home ? (
-              <h1 class="site-title">{SITE_TITLE}</h1>
-            ) : (
-              <a class="site-title" href={url('/')}>{SITE_TITLE}</a>
-            )}
-            <p class="site-description">{SITE_DESCRIPTION}</p>
-          </div>
-          <nav aria-label="站点导航">
-            <a href={url('/')}>文章</a>
-            <a href={url('/rss.xml')}>RSS</a>
-            <ThemeToggle />
-          </nav>
-        </header>
+        <slot name="header">
+          <header class="site-header">
+            <div class="site-identity">
+              {home ? (
+                <h1 class="site-title">{SITE_TITLE}</h1>
+              ) : (
+                <a class="site-title" href={url('/')}>{SITE_TITLE}</a>
+              )}
+              <p class="site-description">{SITE_DESCRIPTION}</p>
+            </div>
+            <nav aria-label="站点导航">
+              <a href={url('/#articles')}>文章</a>
+              <a href={url('/rss.xml')}>RSS</a>
+              <ThemeToggle />
+            </nav>
+          </header>
+        </slot>
       ) : (
         <div class="site-toolbar">
           <ThemeToggle />

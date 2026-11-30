@@ -2,7 +2,8 @@
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getPosts } from '../lib/posts';
-import { formatDate, postPath } from '../lib/site';
+import { projects } from '../lib/projects';
+import { formatDate, postPath, url } from '../lib/site';
 
 const posts = await getPosts();
 ---
@@ -10,37 +11,62 @@ const posts = await getPosts();
 <BaseLayout home>
   <canvas slot="page-background" class="ascii-ocean" aria-hidden="true"></canvas>
 
-  {posts.length === 0 ? (
-    <p class="empty">还没有文章。</p>
-  ) : (
-    <ul class="post-list" aria-label="文章列表">
-      {posts.map((post) => {
-        const summary = post.data.description?.trim();
-        const { listImage } = post.data;
-        return (
-          <li class:list={{ 'post-list-with-image': listImage }}>
-            <div class="post-list-text">
-              <a href={postPath(post.id)}>{post.data.title}</a>
-              <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
-              {summary && <p class="post-list-summary">{summary}</p>}
-            </div>
-            {listImage && (
-              <Image
-                class="post-list-image"
-                src={listImage.src}
-                alt={listImage.alt}
-                loading="lazy"
-                decoding="async"
-              />
-            )}
-          </li>
-        );
-      })}
+  <section class="featured" aria-labelledby="featured-title">
+    <h2 id="featured-title">精选项目</h2>
+    <ul>
+      {projects.map((project) => (
+        <li>
+          <h3>{project.name}</h3>
+          <p class="project-status">{project.status}</p>
+          <p>{project.summary}</p>
+          <a href={url(`/projects/#${project.id}`)}>{project.link} <span aria-hidden="true">→</span></a>
+        </li>
+      ))}
     </ul>
-  )}
+  </section>
+
+  <section id="articles" aria-labelledby="articles-title">
+    <h2 id="articles-title">文章</h2>
+    {posts.length === 0 ? (
+      <p class="empty">还没有文章。</p>
+    ) : (
+      <ul class="post-list" aria-label="文章列表">
+        {posts.map((post) => {
+          const summary = post.data.description?.trim();
+          const { listImage } = post.data;
+          return (
+            <li class:list={{ 'post-list-with-image': listImage }}>
+              <div class="post-list-text">
+                <a href={postPath(post.id)}>{post.data.title}</a>
+                <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+                {summary && <p class="post-list-summary">{summary}</p>}
+              </div>
+              {listImage && (
+                <Image
+                  class="post-list-image"
+                  src={listImage.src}
+                  alt={listImage.alt}
+                  loading="lazy"
+                  decoding="async"
+                />
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    )}
+  </section>
 </BaseLayout>
 
 <script>
+  document.querySelectorAll<HTMLAnchorElement>('.featured a').forEach((link) => {
+    link.addEventListener('keydown', (event) => {
+      if (event.key !== ' ') return;
+      event.preventDefault();
+      if (!event.repeat) link.click();
+    });
+  });
+
   (() => {
     const canvas = document.querySelector('.ascii-ocean');
     const site = document.querySelector('.site--home');
@@ -459,3 +485,15 @@ const posts = await getPosts();
     });
   })();
 </script>
+
+<style>
+  .featured { margin-block-end: 2.5rem; }
+  h2 { margin: 0 0 0.75rem; font: 600 1.1rem/1.5 var(--serif); }
+  .featured ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; padding: 0; margin: 0; list-style: none; }
+  .featured li { display: flex; flex-direction: column; align-items: start; padding: 0.9rem 1rem; border: 1px solid var(--rule); border-radius: 0.5rem; }
+  .featured h3 { margin: 0; font: 600 1.2rem/1.4 var(--serif); }
+  .featured p { margin: 0.35rem 0; font-size: 0.88rem; line-height: 1.55; }
+  .featured .project-status { color: var(--muted); font-size: 0.78rem; }
+  .featured a { margin-top: auto; padding-top: 0.35rem; color: var(--accent); font-size: 0.82rem; text-decoration: underline; text-underline-offset: 0.2em; }
+  @media (max-width: 520px) { .featured ul { grid-template-columns: 1fr; } }
+</style>
