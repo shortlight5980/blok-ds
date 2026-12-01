@@ -2,7 +2,15 @@
 
 **本项目用于测试 DeepSeek Super Agent。**
 
-shortlight5980 的个人博客。纯静态站点，使用 Astro 构建，由 GitHub Pages 托管。
+JunweiLi 的项目展示与个人博客。Astro 构建静态页面，由 GitHub Pages 托管。
+
+首页 `/` 展示 CodeMind 技术手记、RAG 检索过程和 QuickWidget 工作台。RAG 默认打开纸本校样，也可切换到检索地形、光束分选，或展开到 `/rag/` 阅读。`/blog/` 是文章目录，文章永久链接为 `/posts/<slug>/`。这些页面共享明暗主题。
+
+CodeMind 的架构说明与 QuickWidget 的工作台实拍来自 [Issue #57 的公开素材包](https://github.com/shortlight5980/blok-ds/issues/57)。翻页插画、镜组版画和示例组件是演示素材。RAG 校样在构建时读取本仓库的文章筛选、RSS 和内容集合源码，预置回答可以逐条对照引用。QuickWidget 按关键字选择五个本地示例，预览与复制共用同一份自包含 HTML。会话只保存在当前页面内存中。
+
+项目交互与素材位于 `src/showcase/`，页面组件位于 `src/components/showcase/`。字体和图标的许可随素材保存在 `src/showcase/assets/type/`。
+
+`pnpm build` 后运行 `node scripts/check-showcase.mjs` 可核对首页导航、文章和 RSS 链接、源码引用及五个沙盒示例。也可将其他构建产物的目录作为参数传入。
 
 ## 本地开发
 
@@ -26,7 +34,7 @@ pnpm preview          # 预览构建产物
 title: 标题
 date: 2026-11-21
 updatedDate: "2026-11-22"
-description: 可选，用于首页摘要、meta 描述与 RSS
+description: 可选，用于博客目录摘要、meta 描述与 RSS
 ---
 
 正文。
@@ -66,7 +74,7 @@ listImage:
   alt: 构建流程示意图
 ```
 
-有信息的图片用 `alt` 描述要传达的内容，纯装饰图可填写 `alt: ""`。配图在首页对应条目的右侧等比显示。
+有信息的图片用 `alt` 描述要传达的内容，纯装饰图可填写 `alt: ""`。配图在博客目录对应条目的右侧等比显示。
 
 ## 部署
 

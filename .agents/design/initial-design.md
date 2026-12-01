@@ -3,7 +3,7 @@
 - 版本：v0.1
 - 日期：2026-11-21
 - 状态：初始骨架已实现，视觉方向待维护者确认
-- 相关决策：[ADR 0001](../decisions/0001-static-site-stack.md)
+- 相关决策：[ADR 0001](../decisions/0001-static-site-stack.md)、[项目首页与独立博客目录](../decisions/0003-project-home.md)
 
 ## 1. 摘要
 
@@ -35,7 +35,7 @@
 | 内容 | Markdown 文章存放在仓库；无外部内容源 |
 | 展示 | 简洁、留白、解释性文字少；桌面与移动端都可读 |
 | 部署 | 构建产物发布到 `gh-pages` 分支；启用 Pages 后由 GitHub Pages 托管 |
-| 运行环境 | 静态 HTML/CSS；仅文章页加载代码块复制脚本 |
+| 运行环境 | Astro 静态 HTML/CSS，浏览器按路由加载手记交互、工作台、博客背景和文章复制脚本 |
 | 路径 | 项目站点可能位于 `/<repo>/` 子路径，链接与资源必须适配 base path |
 | 可访问性 | 语义化结构、键盘可操作、焦点可见、对比度足够 |
 | 隐私 | 不集成统计/评论等外部脚本；不把私有数据写入仓库 |
@@ -56,7 +56,10 @@ src/content/posts/*.md
   │ Astro Content Collections 校验 frontmatter
   ▼
 astro build
-  ├─ 首页：文章列表
+  ├─ 首页：CodeMind 手记、RAG 纸本校样、QuickWidget 模拟工作台
+  ├─ /blog/：文章列表
+  ├─ /rag/：展开的检索手记
+  ├─ /showcase/examples/*.html：五份可独立运行的组件示例
   ├─ /posts/<slug>/：文章详情
   ├─ /rss.xml
    ├─ /sitemap.xml
@@ -98,7 +101,7 @@ GitHub Pages
 ### 5.3 明确不引入
 
 - 客户端框架（React/Vue/Svelte 等）、UI 组件库、CSS-in-JS。
-- 远程字体、图标库、动画库。
+- 远程字体或脚本。项目手记使用本地字体、构建时的 Lucide 图标和 Three.js 翻页几何运算。
 - 评论、统计、广告、第三方脚本。
 - 服务端渲染或数据库。
 
@@ -119,9 +122,14 @@ GitHub Pages
 │   ├── lib/site.ts                base path、文章路径、日期格式化
 │   ├── content/posts/             文章 Markdown
 │   │   └── _images/<slug>/        文章正文与列表图片
-│   ├── layouts/BaseLayout.astro   全站 HTML 壳、meta、页头页脚
+│   ├── layouts/                   展示页、阅读页各自的布局
+│   ├── components/SiteHead.astro  共用元数据、RSS 发现与首帧主题
+│   ├── components/showcase/       手记、校样、工作台与实拍对照
+│   ├── showcase/                  插画、交互脚本、样式和示例源文件
 │   ├── pages/
-│   │   ├── index.astro            文章列表
+│   │   ├── index.astro            项目展示
+│   │   ├── blog.astro             文章列表与桌面背景
+│   │   ├── rag.astro              独立阅读检索手记
 │   │   ├── posts/[...slug].astro  文章详情（getStaticPaths）
 │   │   ├── rss.xml.js             RSS 2.0
 │   │   ├── sitemap.xml.ts         XML 站点地图
@@ -136,8 +144,8 @@ GitHub Pages
 
 - `consts.ts` 只放展示文案与站点身份，不放逻辑。
 - `lib/site.ts` 是全站路径与日期的唯一工具入口；新增链接一律经过 `url()` / `postPath()`。
-- `BaseLayout.astro` 负责 `<head>`、页头页脚；页面只负责内容。
-- `global.css` 是设计变量的唯一来源；页面不写散落色值。
+- `BaseLayout.astro` 与 `ShowcaseLayout.astro` 分别负责阅读页和展示页的页头页脚，两者共用 `SiteHead.astro` 与主题切换。
+- `global.css` 管理阅读页的样式变量，展示页使用独立的纸本与工作台配色。
 - 内容集合 schema 负责文章元数据校验，构建失败即暴露错误。
 
 ## 7. 内容模型
@@ -176,7 +184,10 @@ Markdown 代码块在构建时显示作者标注的语言，省略未标注块�
 
 | 路由 | 内容 | 生成方式 |
 | --- | --- | --- |
-| `/` | 文章列表（标题、日期、可选摘要和配图，按日期倒序） | `index.astro` |
+| `/` | CodeMind 技术手记、RAG 纸本校样、QuickWidget 工作台 | `index.astro` |
+| `/blog/` | 文章列表（标题、日期、可选摘要和配图，按日期倒序） | `blog.astro` |
+| `/rag/` | 展开的纸本校样，保留示例问题和处理阶段 | `rag.astro` |
+| `/showcase/examples/<id>.html` | 供预览、查看和复制的独立 HTML | 构建时生成 |
 | `/posts/<slug>/` | 文章正文 | `getStaticPaths` 预渲染 |
 | `/rss.xml` | RSS 2.0 | 构建时生成 |
 | `/sitemap.xml` | XML 站点地图（首页与已发布文章） | 构建时生成 |
@@ -185,9 +196,9 @@ Markdown 代码块在构建时显示作者标注的语言，省略未标注块�
 
 视觉结构：
 
-- 页头：目录页（首页）与 404 显示站点名、站点简介与「文章 / RSS」；文章页不显示站点页头。
-- 首页：文章标题与日期，按日期倒序，条目之间用 1px `--rule` 分隔线隔开。非空 `description` 在标题与日期下方显示为摘要，最多两行，超出截断；缺少摘要时保持原有条目间距。设置 `listImage` 的条目在右侧等比显示一张图片，窄屏时发布日期排在标题下方。Astro 在构建时生成适配 base path 的图片 URL 与宽高属性。无卡片、无分页（文章量增长后再评估）。
-- 文章页在正文前显示标题、发布日期、可选的「更新于」及日期、作者署名和「返回首页」链接。正文至少有三个二级 Markdown 标题时，按原顺序显示目录，链接复用 Markdown 渲染生成的锚点。宽屏下目录位于正文左侧，断点见 §9.4。正文末尾按首页倒序文章列表显示可用的上一篇和下一篇链接，并保留返回列表入口。
+- 首页直接展示可翻阅的 CodeMind 手记、可对照实际源码的 RAG 示例和 QuickWidget 的沙盒预览，页头链接博客目录。
+- 博客目录与 404 的页头显示站点名、站点简介与「项目 / 博客 / RSS」。目录按日期倒序展示文章，保留摘要、配图和桌面背景动画。
+- 文章页在正文前显示标题、发布日期、可选更新时间、作者署名和「返回博客」链接。至少三个二级标题时显示目录，宽屏下目录位于正文左侧。正文末尾显示上一篇、下一篇及返回文章列表的入口。
 - 页脚：版权年份 + RSS。
 - 初版不设「关于」页；需要时按维护者提供的内容新增。
 
@@ -227,7 +238,7 @@ URL 规范：构建配置 `trailingSlash: 'always'`，页面地址以 `/` 结尾
 - 主题切换使用带太阳/月亮图标的 Switch，滑块和图标状态有短时过渡；`prefers-reduced-motion` 下关闭过渡。
 - 主题按钮交互初始化前保持隐藏，启用后使用固定的「夜间模式」可访问名称，并用 `aria-pressed` 表达当前状态；禁用 JavaScript 时继续跟随系统外观并跳过该控件。
 - 主题切换按钮显示当前模式，支持键盘操作；手动选择保存到浏览器本地，并在页面间保留。
-- 首页 ASCII 海洋背景没有播放控件。视口宽度至少为 1024px、页面可见且系统未启用减弱动效时自动播放；窄屏和减弱动效下隐藏，切到后台时暂停动画帧循环。
+- 博客目录的 ASCII 海洋背景在视口至少 1024px、页面可见且系统允许动效时播放。项目首页的翻页、校样和模拟工作台支持键盘与减弱动效偏好。
 - 复制入口由文章页脚本生成，用剪贴板 API 写入文本，并通过状态消息反馈成功或失败。关闭 JavaScript 后，页面显示正文、代码及 Markdown 语言标签。
 
 ### 9.4 响应式
@@ -332,7 +343,7 @@ pnpm preview   # 预览 dist/
 - 首页和文章页共用 `public/og-image.png`（1200 × 630）。`og:image` 使用 `SITE` 和部署子路径生成绝对 URL。
 - `html lang="zh-CN"`。
 - RSS 输出全部已发布文章，包含标题、链接、取自发布日期的 `<pubDate>` 和可选描述；`<language>zh-CN</language>`。
-- Sitemap 输出首页和全部已发布文章，链接使用 `SITE` 与 `BASE_PATH` 生成正式绝对地址；文章为空时仍输出有效 XML。
+- Sitemap 输出项目首页、博客目录、检索手记与全部已发布文章。链接使用 `SITE` 与 `BASE_PATH` 生成正式绝对地址。
 - `robots.txt` 输出项目路径下的爬虫规则与正式 sitemap 地址。标准爬虫从站点域名根路径 `/robots.txt` 获取规则，项目站点构建产物中的 `/<repo>/robots.txt` 只能通过其 URL 直接访问，不参与域名根 robots 规则发现；sitemap 可由域名根文件声明或直接提交给搜索引擎。
 - 默认不引入统计脚本；访问分析如有需要由维护者决定并单独评估隐私影响。
 

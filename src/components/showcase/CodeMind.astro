@@ -1,0 +1,46 @@
+---
+import Icon from './Icon.astro';
+import IconButton from './IconButton.astro';
+import { steps, layers } from '../../showcase/content.mjs';
+import architecture from '../../showcase/assets/codemind-documented-architecture.png';
+const first = steps[0];
+---
+<section class="hero folio" id="codemind" aria-labelledby="main-title">
+  <div class="wrap">
+    <div class="folio-dateline">
+      <span class="kicker">项目手记</span>
+      <span class="status"><i aria-hidden="true"></i>私有项目 · 联调验证中</span>
+    </div>
+    <div class="folio-heading"><h1 id="main-title">CodeMind</h1><p>一份代码库问答的<br /><em>架构手记。</em></p></div>
+    <div class="spread">
+      <figure class="folio-art">
+        <div class="drawing drawing-folio">
+          <img class="fallback-art" data-fallback src={architecture.src} alt="CodeMind 文档架构：Vue 客户端、Java 会话服务、Python 检索服务" />
+          <canvas data-art="folio" role="img" aria-label="展开的技术手记，记录提问、会话、检索与来源回引。" hidden></canvas>
+        </div>
+        <figcaption><i aria-hidden="true"></i>图一 <span>/</span> 文档设计 · 架构流转示意</figcaption>
+      </figure>
+      <div class="folio-copy">
+        <div role="group" class="chapter-tabs" aria-label="手记章节">
+          {steps.map((step, i) => <button type="button" data-step={i} aria-pressed={i === 0}>{step.short}</button>)}
+        </div>
+        <div class="folio-text" aria-live="polite" aria-atomic="true">
+          <span class="folio-page mono">NOTE <span data-stage-no>01 / 04</span></span>
+          <h2 data-chapter>{first.chapter}</h2><b class="stack" data-stack>{layers[first.layer].stack}</b>
+          <p data-duty>{first.duty}</p>
+          <div class="io"><span><b>输入</b> <span data-input>{first.input}</span></span><i aria-hidden="true">→</i><span><b>输出</b> <span data-output>{first.output}</span></span></div>
+        </div>
+        <div class="folio-pager">
+          <button class="play" data-play type="button" aria-label="模拟提问链路" title="模拟提问链路">
+            <span class="play-icon"><Icon name="play" /><Icon name="pause" /><Icon name="rotate-ccw" /></span><span data-play-label>连读链路</span>
+          </button>
+          <span class="pager"><IconButton name="arrow-left" label="上一页" data-prev disabled /><IconButton name="arrow-right" label="下一页" data-next /></span>
+        </div>
+        <noscript><ol>{steps.slice(1).map(step => <li>{step.short}：{step.duty}</li>)}</ol></noscript>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  import '../../showcase/folio.mjs';
+</script>

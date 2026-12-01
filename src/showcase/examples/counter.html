@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN" data-digits>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>极简计数器</title>
+  <link rel="stylesheet" href="base.css">
+  <style>
+    body { background: #dce5eb; color: #222f3a; }
+    main {
+      width: min(100%, 440px); padding: 25px 28px 27px; border: 1px solid #aab6bd; border-radius: 8px;
+      background: linear-gradient(155deg, #f9f9f5, #e9eceb 65%, #dfe4e5);
+      box-shadow: inset 0 1px 0 #fff, inset 0 -3px 0 #cbd2d4, 0 4px 5px -4px #2a4057a0, 0 16px 28px -13px #334f6263;
+    }
+    header { display: flex; align-items: center; gap: 12px; }
+    .brand { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid #bdc8d1; border-radius: 6px; color: #244f91; }
+    .brand .lucide { width: 23px; height: 23px; stroke-width: 2.2; }
+    h1 { font-size: 20px; }
+    .reset { margin-left: auto; width: 40px; height: 40px; background: transparent; color: #526472; border-radius: 5px; }
+    .reset:hover { color: #2454b2; background: #dce3e7; }
+    .display {
+      display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 3px;
+      margin: 22px 0 21px; padding: 7px; border: 1px solid #657078; border-radius: 6px;
+      background: #131a1f; box-shadow: inset 0 2px 4px #070b0f, 0 1px 0 white;
+    }
+    .reel {
+      position: relative; height: 101px; overflow: hidden; perspective: 420px; border-radius: 2px;
+      font: 600 78px/1 "Barlow Condensed", "Arial Narrow", system-ui, sans-serif; font-variant-numeric: tabular-nums;
+      color: #f9f8ed; background: #293238; user-select: none;
+    }
+    .reel::after { content: ""; position: absolute; z-index: 3; inset: calc(50% - 1px) 0 auto; height: 1px; background: #0a1014; box-shadow: 0 1px #ffffff26; }
+    .half { position: absolute; left: 0; right: 0; height: 50%; overflow: hidden; backface-visibility: hidden; }
+    .top { top: 0; transform-origin: bottom; background: linear-gradient(#303a41, #232b32); }
+    .bottom { bottom: 0; transform-origin: top; background: linear-gradient(#29333b, #323e46); }
+    .half b { position: absolute; inset-inline: 0; display: grid; place-items: center; height: 200%; font: inherit; }
+    .top b { top: 0; } .bottom b { bottom: 0; }
+    .display[data-long=true] .reel { font-size: 43px; }
+    .keys { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .key { height: 50px; border: 1px solid #aeb9bd; border-radius: 5px; background: #f8f9f6; box-shadow: inset 0 -3px #d7dedf, 0 1px 2px #26343d14; transition: transform .13s, background .13s; }
+    .key .lucide { width: 23px; height: 23px; stroke-width: 2.1; }
+    #plus { background: #2a5ac6; color: white; border-color: #254ca6; box-shadow: inset 0 1px #7394de, inset 0 -3px #2048a5, 0 1px 2px #26343d14; }
+    .key:hover { background: white; } #plus:hover { background: #3468d6; }
+    .key:active { transform: translateY(2px); box-shadow: inset 0 1px 2px #3333; }
+    @media (max-width: 380px) {
+      main { padding: 18px; } .display { gap: 2px; padding: 5px; margin-block: 17px; }
+      .reel { height: 84px; font-size: 64px; }
+    }
+  </style>
+</head>
+<body>
+  <main aria-labelledby="title">
+    <header><span class="brand"><i data-icon="tally-5"></i></span><h1 id="title">极简计数器</h1>
+      <button class="reset" type="button" id="reset" aria-label="归零" title="归零"><i data-icon="rotate-ccw"></i></button>
+    </header>
+    <output id="count" class="sr" aria-live="polite">0</output>
+    <div class="display" aria-hidden="true"></div>
+    <div class="keys">
+      <button class="key" id="minus" type="button" title="减少" aria-label="减少"><i data-icon="minus"></i></button>
+      <button class="key" id="plus" type="button" title="增加" aria-label="增加"><i data-icon="plus"></i></button>
+    </div>
+  </main>
+  <template id="wheel"><div class="reel"><span class="half top"><b></b></span><span class="half bottom"><b></b></span></div></template>
+  <script>
+    const display = document.querySelector('.display');
+    const output = document.querySelector('#count');
+    const wheel = document.querySelector('#wheel').content.firstElementChild;
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    let value = 0;
+
+    function setDigit(reel, digit, forward) {
+      const previous = reel.dataset.digit;
+      if (digit === previous) return;
+      reel.querySelectorAll('.moving').forEach(part => part.remove());
+      const [top, bottom] = reel.children;
+      const leavingSide = forward ? top : bottom;
+      const arrivingSide = forward ? bottom : top;
+      if (previous && !reduceMotion.matches) {
+        const underneath = arrivingSide.cloneNode(true);
+        const leaving = leavingSide.cloneNode(true);
+        const arriving = arrivingSide.cloneNode(true);
+        arriving.firstElementChild.textContent = digit;
+        const parts = [underneath, leaving, arriving];
+        for (const part of parts) { part.classList.add('moving'); reel.append(part); }
+        const angle = forward ? -90 : 90;
+        leaving.animate([{ transform: 'rotateX(0deg)' }, { transform: `rotateX(${angle}deg)` }],
+          { duration: 115, easing: 'ease-in', fill: 'forwards' });
+        const turn = arriving.animate([{ transform: `rotateX(${-angle}deg)` }, { transform: 'rotateX(0deg)' }],
+          { duration: 155, delay: 110, easing: 'ease-out', fill: 'both' });
+        turn.onfinish = () => parts.forEach(part => part.remove());
+      }
+      top.firstElementChild.textContent = bottom.firstElementChild.textContent = digit;
+      reel.dataset.digit = digit;
+    }
+    function render(next) {
+      if (!Number.isSafeInteger(next)) return;
+      const digits = next < 0 ? '−' + String(-next).padStart(3, '0') : String(next).padStart(4, '0');
+      while (display.children.length < digits.length) display.prepend(wheel.cloneNode(true));
+      while (display.children.length > digits.length) display.firstElementChild.remove();
+      display.dataset.long = String(digits.length > 5);
+      [...digits].forEach((digit, index) => setDigit(display.children[index], digit, next >= value));
+      value = next;
+      output.value = String(value);
+    }
+    document.querySelector('#minus').onclick = () => render(value - 1);
+    document.querySelector('#plus').onclick = () => render(value + 1);
+    document.querySelector('#reset').onclick = () => render(0);
+    render(0);
+  </script>
+</body>
+</html>

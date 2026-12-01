@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>为这次体验评分</title>
+  <link rel="stylesheet" href="base.css">
+  <style>
+    body { --ink: #472a32; --accent: #aa364e; --focus: #853f62; background: #ecdfdf; color: var(--ink); }
+    main { width: min(100%, 422px); filter: drop-shadow(0 2px 1px #7a495022) drop-shadow(0 13px 14px #603e481c); }
+    .paper {
+      position: relative; background-color: #fffaf1; border-radius: 5px 5px 0 0;
+      background-image: repeating-linear-gradient(0deg, transparent 0 3px, #97795606 3px 4px);
+      padding: 29px 28px 22px; overflow: hidden;
+    }
+    .paper::before { content: ""; position: absolute; left: 0; top: 0; right: 0; height: 5px; background: repeating-linear-gradient(125deg,#a64356 0 9px,transparent 9px 17px,#738aa2 17px 26px,transparent 26px 34px); }
+    header { position: relative; display: grid; grid-template-columns: minmax(0,1fr) 67px; align-items: center; gap: 10px; }
+    time { display: block; margin-bottom: 7px; color: #80686b; font-size: 11px; }
+    h1 { font-family: "Songti SC", "Noto Serif CJK SC", SimSun, serif; font-size: 27px; font-weight: 700; line-height: 1.35; }
+    .stamp { position: relative; width: 65px; height: 75px; display: grid; place-items: center; color: #823349; background: #edc3bb; transform: rotate(7deg);
+      mask: linear-gradient(#000 0 0) center / calc(100% - 8px) calc(100% - 8px) no-repeat,
+        radial-gradient(circle at 4px 4px, #000 3.5px, transparent 3.8px) 0 0 / 8px 8px repeat;
+    }
+    .stamp::before { content: ""; position: absolute; inset: 7px; border: 1px solid #ad6975; }
+    .stamp .lucide { display: none; width: 35px; height: 35px; stroke-width: 1.55; }
+    .stamp[data-face="0"] .lucide-star, .stamp[data-face="1"] .lucide-frown, .stamp[data-face="2"] .lucide-annoyed,
+    .stamp[data-face="3"] .lucide-meh, .stamp[data-face="4"] .lucide-smile, .stamp[data-face="5"] .lucide-laugh { display: block; }
+    .stars { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); margin-top: 21px; }
+    .stars button { height: 56px; background: transparent; color: #956d72; border-radius: 3px; }
+    .stars .lucide { width: 39px; height: 39px; stroke-width: 1.25; fill: transparent; transition: fill .14s, color .14s, transform .18s; }
+    .stars .lit { color: var(--accent); } .stars .lit .lucide { fill: #d97278; }
+    .stars button:focus-visible .lucide, .stars button:active .lucide { transform: translateY(-2px); }
+    @media (hover: hover) { .stars button:hover .lucide { transform: translateY(-3px) rotate(-5deg); } }
+    footer {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 63px; padding: 9px 28px;
+      border-radius: 0 0 5px 5px; color: #744351; background: #faeee5;
+      background-image: repeating-linear-gradient(90deg,#ba9390 0 5px, transparent 5px 9px); background-size: auto 1px; background-repeat: repeat-x;
+      mask: radial-gradient(circle 7px at 0 0, transparent 6px, #000 7px) left / 51% 100% no-repeat,
+        radial-gradient(circle 7px at 100% 0, transparent 6px, #000 7px) right / 51% 100% no-repeat;
+    }
+    .reply { display: flex; align-items: center; gap: 7px; font-size: 13px; }
+    .reply .lucide { width: 16px; height: 16px; }
+    output { font: 600 19px/1 ui-monospace, monospace; }
+    @media (max-width: 370px) {
+      .paper { padding: 22px 18px 15px; } h1 { font-size: 22px; }
+      header { grid-template-columns: minmax(0,1fr) 54px; } .stamp { width: 51px; height: 61px; }
+      .stars .lucide { width: 32px; height: 32px; } .stars { margin-top: 17px; } footer { padding-inline: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <main aria-labelledby="title">
+    <div class="paper">
+      <header>
+        <div><time class="mono" id="date"></time><h1 id="title">为这次体验评分</h1></div>
+        <div class="stamp" data-face="0" aria-hidden="true"><i data-icon="star"></i><i data-icon="frown"></i><i data-icon="annoyed"></i><i data-icon="meh"></i><i data-icon="smile"></i><i data-icon="laugh"></i></div>
+      </header>
+      <div class="stars" role="group" aria-label="评分">
+        <button type="button" value="1" aria-label="1 星" title="1 星" aria-pressed="false"><i data-icon="star"></i></button>
+        <button type="button" value="2" aria-label="2 星" title="2 星" aria-pressed="false"><i data-icon="star"></i></button>
+        <button type="button" value="3" aria-label="3 星" title="3 星" aria-pressed="false"><i data-icon="star"></i></button>
+        <button type="button" value="4" aria-label="4 星" title="4 星" aria-pressed="false"><i data-icon="star"></i></button>
+        <button type="button" value="5" aria-label="5 星" title="5 星" aria-pressed="false"><i data-icon="star"></i></button>
+      </div>
+    </div>
+    <footer><span class="reply"><i data-icon="check"></i><span id="reply">尚未评分</span></span><output aria-label="当前评分">· / 5</output></footer>
+  </main>
+  <script>
+    const stars = [...document.querySelectorAll('.stars button')];
+    const faces = ['尚未评分', '很不满意', '不太满意', '一般', '满意', '非常满意'];
+    const stamp = document.querySelector('.stamp');
+    const mark = document.querySelector('.reply .lucide');
+    const date = document.querySelector('#date');
+    const today = new Date();
+    const day = [today.getFullYear(), today.getMonth() + 1, today.getDate()].map(n => String(n).padStart(2, '0'));
+    date.dateTime = day.join('-'); date.textContent = day.join('.');
+    let selected = 0;
+    function preview(value) {
+      stars.forEach(star => star.classList.toggle('lit', Number(star.value) <= value));
+      stamp.dataset.face = String(value);
+      document.querySelector('#reply').textContent = faces[value];
+      mark.toggleAttribute('hidden', !selected || value !== selected);
+    }
+    function choose(value) {
+      selected = value;
+      stars.forEach(star => star.setAttribute('aria-pressed', String(Number(star.value) === value)));
+      document.querySelector('output').value = value + ' / 5';
+      preview(value);
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        stamp.animate([{ transform: 'rotate(7deg) scale(1.1)' }, { transform: 'rotate(7deg) scale(.96)' }, { transform: 'rotate(7deg)' }], { duration: 260 });
+      }
+    }
+    stars.forEach((star, index) => {
+      star.onpointerenter = event => { if (event.pointerType !== 'touch') preview(index + 1); };
+      star.onfocus = () => preview(index + 1);
+      star.onblur = () => preview(selected);
+      star.onclick = () => choose(index + 1);
+      star.onkeydown = event => {
+        const positions = { ArrowLeft: Math.max(0, index - 1), ArrowRight: Math.min(4, index + 1), Home: 0, End: 4 };
+        if (!(event.key in positions)) return;
+        event.preventDefault();
+        const next = positions[event.key]; stars[next].focus(); choose(next + 1);
+      };
+    });
+    document.querySelector('.stars').onpointerleave = () => preview(selected);
+    preview(0);
+  </script>
+</body>
+</html>

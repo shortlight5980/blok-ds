@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>方格笔记本</title>
+  <link rel="stylesheet" href="base.css">
+  <style>
+    body { --ink: #283b32; --muted: #606b60; --focus: #597968; background: #e9e6e0; color: var(--ink); }
+    main {
+      width: min(100%, 584px); display: grid; grid-template-columns: 1.05fr 1fr;
+      grid-template-areas: "photo info" "photo color" "photo cart";
+      border: 1px solid #c8c9bc; border-radius: 6px; overflow: hidden; background: #fffef9;
+      box-shadow: 0 2px 3px #302e2310, 0 17px 35px -18px #342e2652;
+    }
+    .photo { grid-area: photo; position: relative; min-width: 0; min-height: 310px; overflow: hidden; background: #d1cdc7; }
+    .photo img { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .photo .variant { opacity: 0; filter: url(#lilac); transition: opacity .32s; }
+    [data-color=lilac] .photo .variant { opacity: 1; }
+    .filters { position: absolute; width: 0; height: 0; pointer-events: none; }
+    .info { grid-area: info; padding: 25px 23px 12px; align-self: center; }
+    .brand { display: flex; align-items: center; gap: 6px; color: #61705e; font: 600 11px/1.3 ui-monospace, monospace; }
+    .brand .lucide { width: 13px; height: 13px; }
+    h1 { margin-top: 9px; font: 650 29px/1.35 "Songti SC", "Noto Serif CJK SC", SimSun, serif; }
+    .spec { margin-top: 4px; font-size: 12px; color: var(--muted); }
+    .price { margin-top: 12px; font: 400 33px/1.1 Georgia, "Times New Roman", serif; font-variant-numeric: lining-nums; }
+    .price small { margin-right: 2px; font: 500 16px/1 system-ui, sans-serif; }
+    .colors { grid-area: color; display: grid; margin-inline: 23px; padding-block: 12px 8px; border-top: 1px solid #dddfd3; }
+    .color-label { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 12px; }
+    .color-label b { color: var(--ink); font-weight: 550; }
+    .swatches { display: flex; align-items: center; gap: 2px; margin-left: -5px; }
+    .swatches label { position: relative; display: grid; place-items: center; width: 37px; height: 40px; cursor: pointer; }
+    .swatches input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+    .swatch { display: grid; place-items: center; width: 25px; height: 25px; border-radius: 50%; color: white; background: var(--color); box-shadow: inset 0 0 0 1px #0002; pointer-events: none; }
+    .swatch .lucide { width: 14px; height: 14px; stroke-width: 2.3; visibility: hidden; }
+    input:checked + .swatch { outline: 1.5px solid var(--ink); outline-offset: 2px; }
+    input:checked + .swatch .lucide { visibility: visible; }
+    input:focus-visible + .swatch { outline: 3px solid var(--focus); outline-offset: 3px; }
+    .cart { grid-area: cart; padding: 0 23px 23px; }
+    #add { position: relative; width: 100%; min-height: 44px; padding-inline: 29px; border-radius: 4px; color: #f7f7ea; background: #304a37; font-size: 14px; font-weight: 550; transition: background .2s, transform .15s; }
+    #add:hover { background: #3b5c43; } #add:active { transform: translateY(1px); }
+    #add .lucide { width: 17px; height: 17px; }
+    #add .lucide-check, #add[data-added=true] .lucide-shopping-bag { display: none; } #add[data-added=true] .lucide-check { display: inline; }
+    #quantity { position: absolute; right: 9px; color: #d7e5ce; font: 11px ui-monospace, monospace; }
+    @media (max-width: 535px) {
+      main { width: min(100%, 365px); grid-template-columns: 1fr 1.05fr; grid-template-areas: "photo info" "color color" "cart cart"; }
+      .photo { min-height: 0; align-self: stretch; }
+      .info { padding: 23px 14px; } h1 { font-size: 24px; } .price { margin-top: 11px; font-size: 29px; }
+      .colors { margin-inline: 15px; padding: 12px 0; border-top: 0; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 12px; }
+      .color-label { justify-content: flex-start; gap: 9px; flex-wrap: wrap; }
+      .cart { padding: 0 15px 15px; }
+    }
+    @media (max-width: 320px) {
+      .info { padding: 18px 10px; } h1 { font-size: 21px; } .spec { font-size: 11px; }
+    }
+    @media (max-width: 535px) and (max-height: 310px) {
+      .info { padding-block: 12px; } .colors { padding-block: 6px; } .cart { padding-bottom: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <main data-color="sage" aria-labelledby="title">
+    <figure class="photo">
+      <img id="cover" src="notebook.webp" width="880" height="880" alt="鼠尾草绿亚麻封面方格笔记本">
+      <img class="variant" width="880" height="880" alt="" aria-hidden="true">
+    </figure>
+    <header class="info"><div class="brand"><i data-icon="grid-2x2"></i>FIELD NOTES</div>
+      <h1 id="title">方格笔记本</h1><p class="spec">A5 · 160 页 · 5 mm 方格</p><p class="price"><small>¥</small>48</p>
+    </header>
+    <fieldset class="colors"><legend class="sr">封面颜色</legend>
+      <div class="color-label" aria-hidden="true"><b>封面颜色</b><span id="color-name">鼠尾草绿</span></div>
+      <div class="swatches">
+        <label title="鼠尾草绿" style="--color:#737f5f"><input name="cover-color" type="radio" value="sage" aria-label="鼠尾草绿" checked><span class="swatch"><i data-icon="check"></i></span></label>
+        <label title="丁香紫" style="--color:#a58ea3"><input name="cover-color" type="radio" value="lilac" aria-label="丁香紫"><span class="swatch"><i data-icon="check"></i></span></label>
+      </div>
+    </fieldset>
+    <div class="cart"><button type="button" id="add" aria-label="加入购物袋"><i data-icon="shopping-bag"></i><i data-icon="check"></i><span id="action">加入购物袋</span><span id="quantity" aria-hidden="true"></span></button><output class="sr" aria-live="polite"></output></div>
+  </main>
+  <svg class="filters" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <filter id="lilac" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+      <feColorMatrix in="SourceGraphic" result="ink" values="1 .56 -.56 0 0  0 .39 .61 0 0  0 1.55 -.55 0 0  0 0 0 1 0"/>
+      <feColorMatrix in="SourceGraphic" result="cloth" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -8 20 -12 0 -.15"/>
+      <feComposite in="ink" in2="cloth" operator="in"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode/></feMerge>
+    </filter>
+  </svg>
+  <script>
+    const card = document.querySelector('main');
+    const cover = document.querySelector('#cover');
+    const add = document.querySelector('#add');
+    const action = document.querySelector('#action');
+    document.querySelector('.variant').src = cover.src;
+    document.querySelector('.swatches').onchange = event => {
+      const name = event.target.getAttribute('aria-label');
+      card.dataset.color = event.target.value;
+      document.querySelector('#color-name').textContent = name;
+      cover.alt = name + '亚麻封面方格笔记本';
+    };
+    let quantity = 0, feedbackTimer;
+    add.onclick = () => {
+      quantity++;
+      add.dataset.added = 'true';
+      action.textContent = '已加入';
+      document.querySelector('#quantity').textContent = '×' + quantity;
+      document.querySelector('output').value = document.querySelector('#color-name').textContent + '已加入，购物袋中有 ' + quantity + ' 件';
+      clearTimeout(feedbackTimer);
+      feedbackTimer = setTimeout(() => { add.dataset.added = 'false'; action.textContent = '加入购物袋'; }, 1000);
+    };
+  </script>
+</body>
+</html>
