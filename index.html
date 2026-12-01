@@ -1,44 +1,223 @@
 <!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><script>
-      (() => {
-        try {
-          const theme = localStorage.getItem('blok-theme');
-          if (theme === 'light' || theme === 'dark') {
-            document.documentElement.dataset.theme = theme;
-          }
-        } catch {}
-      })();
-    </script><title>JunweiLi</title><meta name="description" content="JunweiLi 的个人博客"><meta name="author" content="JunweiLi"><link rel="canonical" href="https://shortlight5980.github.io/blok-ds/"><link rel="icon" href="/blok-ds/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="JunweiLi" href="https://shortlight5980.github.io/blok-ds/rss.xml"><meta property="og:type" content="website"><meta property="og:title" content="JunweiLi"><meta property="og:description" content="JunweiLi 的个人博客"><meta property="og:url" content="https://shortlight5980.github.io/blok-ds/"><meta property="og:site_name" content="JunweiLi"><meta property="og:image" content="https://shortlight5980.github.io/blok-ds/og-image.png"><meta property="og:image:alt" content="JunweiLi"><meta name="twitter:card" content="summary"><meta name="generator" content="Astro v7.4.13"><link rel="stylesheet" href="/blok-ds/_astro/BaseLayout.CPpci1aK.css"></head><body><canvas class="ascii-ocean" aria-hidden="true"></canvas><div class="site site--home"><header class="site-header"><div class="site-identity"><h1 class="site-title">JunweiLi</h1><p class="site-description">JunweiLi 的个人博客</p></div><nav aria-label="站点导航"><a href="/blok-ds/">文章</a><a href="/blok-ds/rss.xml">RSS</a><button class="theme-toggle" type="button" data-theme-toggle hidden aria-label="夜间模式" aria-pressed="false" title="夜间模式"><span class="theme-toggle-icon theme-toggle-icon--sun" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></svg></span><span class="theme-toggle-track" aria-hidden="true"><span class="theme-toggle-thumb"></span></span><span class="theme-toggle-icon theme-toggle-icon--moon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M20.5 15.1A8.5 8.5 0 0 1 8.9 3.5 8.5 8.5 0 1 0 20.5 15.1Z"></path></svg></span><span class="theme-toggle-label" data-theme-toggle-label>浅色模式</span></button></nav></header><main><ul class="post-list" aria-label="文章列表"><li class="post-list-with-image"><div class="post-list-text"><a href="/blok-ds/posts/blog-rename-agent-coordination/">我给博客改了个名，分享 PR 里还是我的中文大名</a><time datetime="2026-11-22T00:00:00.000Z">2026.11.22</time><p class="post-list-summary">一次博客改名，为什么做分享的 Agent 还在用旧名字？从一条 PR 的返工说起，聊聊跨任务的变更通知，以及如何在合并前校验版本。</p></div><img src="/blok-ds/_astro/rename-propagation.BFed_UrW_n5MVD.svg" alt="改名变更与分享任务同步流程图" loading="lazy" decoding="async" width="420" height="774" class="post-list-image"></li><li><div class="post-list-text"><a href="/blok-ds/posts/publish-static-blog-to-github-pages/">静态博客发布到 GitHub Pages：从构建到上线</a><time datetime="2026-11-22T00:00:00.000Z">2026.11.22</time><p class="post-list-summary">以 blok-ds 的 Astro 与 GitHub Actions 配置为例，梳理构建、项目子路径和 gh-pages 发布之间的关系，并给出一套可重复的检查步骤。</p></div></li><li><div class="post-list-text"><a href="/blok-ds/posts/verify-project-subpath-links/">项目子路径下的链接怎么验：从 /blok-ds/ 到文章页</a><time datetime="2026-11-21T00:00:00.000Z">2026.11.21</time><p class="post-list-summary">用 blok-ds 的 BASE_PATH 和站内路径工具说明项目子路径部署的检查方法，帮助确认首页、文章页、资源和 RSS 都指向同一个根路径。</p></div></li><li><div class="post-list-text"><a href="/blok-ds/posts/write-technical-retrospective/">一篇技术复盘怎么整理：从事实到下一步</a><time datetime="2026-11-20T00:00:00.000Z">2026.11.20</time><p class="post-list-summary">给技术复盘一个可复用的结构，用 blok-ds 的子路径构建作为示例，记录事实、判断、行动和验证结果。</p></div></li><li><div class="post-list-text"><a href="/blok-ds/posts/placeholder-01/">占位文章 01</a><time datetime="2026-10-20T00:00:00.000Z">2026.10.20</time></div></li><li><div class="post-list-text"><a href="/blok-ds/posts/placeholder-02/">占位文章 02</a><time datetime="2026-10-19T00:00:00.000Z">2026.10.19</time></div></li><li><div class="post-list-text"><a href="/blok-ds/posts/placeholder-03/">占位文章 03</a><time datetime="2026-10-18T00:00:00.000Z">2026.10.18</time></div></li><li><div class="post-list-text"><a href="/blok-ds/posts/placeholder-04/">占位文章 04</a><time datetime="2026-10-17T00:00:00.000Z">2026.10.17</time></div></li><li><div class="post-list-text"><a href="/blok-ds/posts/placeholder-05/">占位文章 05</a><time datetime="2026-10-16T00:00:00.000Z">2026.10.16</time></div></li><li><div class="post-list-text"><a href="/blok-ds/posts/placeholder-06/">占位文章 06</a><time datetime="2026-10-15T00:00:00.000Z">2026.10.15</time></div></li><li><div class="post-list-text"><a href="/blok-ds/posts/placeholder-07/">占位文章 07</a><time datetime="2026-10-14T00:00:00.000Z">2026.10.14</time></div></li><li><div class="post-list-text"><a href="/blok-ds/posts/placeholder-08/">占位文章 08</a><time datetime="2026-10-13T00:00:00.000Z">2026.10.13</time></div></li><li><div class="post-list-text"><a href="/blok-ds/posts/placeholder-09/">占位文章 09</a><time datetime="2026-10-12T00:00:00.000Z">2026.10.12</time></div></li><li><div class="post-list-text"><a href="/blok-ds/posts/placeholder-10/">占位文章 10</a><time datetime="2026-10-11T00:00:00.000Z">2026.10.11</time></div></li><li><div class="post-list-text"><a href="/blok-ds/posts/placeholder-11/">占位文章 11</a><time datetime="2026-10-10T00:00:00.000Z">2026.10.10</time></div></li><li><div class="post-list-text"><a href="/blok-ds/posts/placeholder-12/">占位文章 12</a><time datetime="2026-10-09T00:00:00.000Z">2026.10.09</time></div></li><li><div class="post-list-text"><a href="/blok-ds/posts/placeholder-13/">占位文章 13</a><time datetime="2026-10-08T00:00:00.000Z">2026.10.08</time></div></li><li><div class="post-list-text"><a href="/blok-ds/posts/placeholder-14/">占位文章 14</a><time datetime="2026-10-07T00:00:00.000Z">2026.10.07</time></div></li><li><div class="post-list-text"><a href="/blok-ds/posts/placeholder-15/">占位文章 15</a><time datetime="2026-10-06T00:00:00.000Z">2026.10.06</time></div></li><li><div class="post-list-text"><a href="/blok-ds/posts/placeholder-16/">占位文章 16</a><time datetime="2026-10-05T00:00:00.000Z">2026.10.05</time></div></li><li><div class="post-list-text"><a href="/blok-ds/posts/placeholder-17/">占位文章 17</a><time datetime="2026-10-04T00:00:00.000Z">2026.10.04</time></div></li><li><div class="post-list-text"><a href="/blok-ds/posts/placeholder-18/">占位文章 18</a><time datetime="2026-10-03T00:00:00.000Z">2026.10.03</time></div></li><li><div class="post-list-text"><a href="/blok-ds/posts/placeholder-19/">占位文章 19</a><time datetime="2026-10-02T00:00:00.000Z">2026.10.02</time></div></li><li><div class="post-list-text"><a href="/blok-ds/posts/placeholder-20/">占位文章 20</a><time datetime="2026-10-01T00:00:00.000Z">2026.10.01</time></div></li></ul></main><footer class="site-footer"><span>© 2026 JunweiLi</span><a href="/blok-ds/rss.xml">RSS</a></footer></div><script>
-      (() => {
-        const root = document.documentElement;
-        const toggle = document.querySelector('[data-theme-toggle]');
-        const label = toggle?.querySelector('[data-theme-toggle-label]');
-        const media = window.matchMedia('(prefers-color-scheme: dark)');
-
-        if (!toggle) return;
-
-        const getTheme = () => root.dataset.theme ?? (media.matches ? 'dark' : 'light');
-
-        const updateToggle = () => {
-          const isDark = getTheme() === 'dark';
-          toggle.setAttribute('aria-label', '夜间模式');
-          toggle.setAttribute('aria-pressed', String(isDark));
-          toggle.setAttribute('title', '夜间模式');
-          if (label) label.textContent = isDark ? '夜间模式' : '浅色模式';
-        };
-
-        toggle.addEventListener('click', () => {
-          const theme = getTheme() === 'dark' ? 'light' : 'dark';
-          root.dataset.theme = theme;
-          try {
-            localStorage.setItem('blok-theme', theme);
-          } catch {}
-          updateToggle();
-        });
-
-        updateToggle();
-        media.addEventListener('change', () => {
-          if (!root.dataset.theme) updateToggle();
-        });
-        toggle.hidden = false;
-      })();
-    </script></body></html><script type="module" src="/blok-ds/_astro/index.astro_astro_type_script_index_0_lang.DaP2oRWS.js"></script>
+  (() => {
+    let theme;
+    try { theme = localStorage.getItem('blok-theme'); } catch {}
+    document.documentElement.dataset.theme = theme === 'dark' || theme === 'light'
+      ? theme : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  })();
+</script><title>项目手记 · JunweiLi</title><meta name="description" content="翻阅 CodeMind 的代码库问答架构与检索手记，试用 QuickWidget 的本地模拟工作台。"><meta name="author" content="JunweiLi"><link rel="canonical" href="https://shortlight5980.github.io/blok-ds/"><link rel="icon" href="/blok-ds/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="JunweiLi" href="https://shortlight5980.github.io/blok-ds/rss.xml"><meta property="og:type" content="website"><meta property="og:title" content="项目手记 · JunweiLi"><meta property="og:description" content="翻阅 CodeMind 的代码库问答架构与检索手记，试用 QuickWidget 的本地模拟工作台。"><meta property="og:site_name" content="JunweiLi"><meta property="og:url" content="https://shortlight5980.github.io/blok-ds/"><meta property="og:image" content="https://shortlight5980.github.io/blok-ds/og-image.png"><meta property="og:image:alt" content="JunweiLi"><meta name="twitter:card" content="summary"><meta name="generator" content="Astro v7.4.13"><link rel="stylesheet" href="/blok-ds/_astro/Rag.UrOwxHpV.css"><link rel="stylesheet" href="/blok-ds/_astro/index.kNY8vz_q.css"></head><body><a class="skip" href="#codemind">跳到正文</a><header class="mast"><div class="wrap navline"><a class="brand" href="/blok-ds/" aria-label="JunweiLi 项目首页"><span class="brand-mark" aria-hidden="true">jl</span><span>JunweiLi</span></a><nav class="site-nav" aria-label="站点导航"><a href="/blok-ds/" aria-current="page">项目</a><a href="/blok-ds/blog/">博客</a></nav><div class="nav-end"><button class="icon-btn theme" type="button" data-theme-toggle hidden aria-label="夜间模式" aria-pressed="false" title="夜间模式"><svg class="lucide lucide-sun" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <circle cx="12" cy="12" r="4"/>
+  <path d="M12 2v2"/>
+  <path d="M12 20v2"/>
+  <path d="m4.93 4.93 1.41 1.41"/>
+  <path d="m17.66 17.66 1.41 1.41"/>
+  <path d="M2 12h2"/>
+  <path d="M20 12h2"/>
+  <path d="m6.34 17.66-1.41 1.41"/>
+  <path d="m19.07 4.93-1.41 1.41"/>
+</svg><svg class="lucide lucide-moon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/>
+</svg></button><script type="module">var e=document.documentElement,t=matchMedia(`(prefers-color-scheme: dark)`),n=document.querySelector(`[data-theme-toggle]`),r=n.querySelector(`[data-theme-toggle-label]`);function i(){let t=e.dataset.theme===`dark`;n.setAttribute(`aria-pressed`,String(t)),r&&(r.textContent=t?`夜间模式`:`浅色模式`)}var a=null;try{a=localStorage.getItem(`blok-theme`)}catch{}n.addEventListener(`click`,()=>{a=e.dataset.theme===`dark`?`light`:`dark`,e.dataset.theme=a;try{localStorage.setItem(`blok-theme`,a)}catch{}i()}),t.addEventListener(`change`,()=>{a!==`light`&&a!==`dark`&&(e.dataset.theme=t.matches?`dark`:`light`,i())}),i(),n.hidden=!1;</script></div></div></header><main><section class="hero folio" id="codemind" aria-labelledby="main-title"><div class="wrap"><div class="folio-dateline"><span class="kicker">项目手记</span><span class="status"><i aria-hidden="true"></i>私有项目 · 联调验证中</span></div><div class="folio-heading"><h1 id="main-title">CodeMind</h1><p>一份代码库问答的<br><em>架构手记。</em></p></div><div class="spread"><figure class="folio-art"><div class="drawing drawing-folio"><img class="fallback-art" data-fallback src="/blok-ds/_astro/codemind-documented-architecture.BwzvYnV5.png" alt="CodeMind 文档架构：Vue 客户端、Java 会话服务、Python 检索服务"><canvas data-art="folio" role="img" aria-label="展开的技术手记，记录提问、会话、检索与来源回引。" hidden></canvas></div><figcaption><i aria-hidden="true"></i>图一 <span>/</span> 文档设计 · 架构流转示意</figcaption></figure><div class="folio-copy"><div role="group" class="chapter-tabs" aria-label="手记章节"><button type="button" data-step="0" aria-pressed="true">提问</button><button type="button" data-step="1" aria-pressed="false">转发</button><button type="button" data-step="2" aria-pressed="false">检索</button><button type="button" data-step="3" aria-pressed="false">回引</button></div><div class="folio-text" aria-live="polite" aria-atomic="true"><span class="folio-page mono">NOTE <span data-stage-no>01 / 04</span></span><h2 data-chapter>问题从哪里开始？</h2><b class="stack" data-stack>Vue 3 + TypeScript</b><p data-duty>客户端接收开发者关于代码库的问题。</p><div class="io"><span><b>输入</b> <span data-input>开发者的问题</span></span><i aria-hidden="true">→</i><span><b>输出</b> <span data-output>发往会话服务的提问</span></span></div></div><div class="folio-pager"><button class="play" data-play type="button" aria-label="模拟提问链路" title="模拟提问链路"><span class="play-icon"><svg class="lucide lucide-play" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/>
+</svg><svg class="lucide lucide-pause" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <rect x="14" y="3" width="5" height="18" rx="1"/>
+  <rect x="5" y="3" width="5" height="18" rx="1"/>
+</svg><svg class="lucide lucide-rotate-ccw" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+  <path d="M3 3v5h5"/>
+</svg></span><span data-play-label>连读链路</span></button><span class="pager"><button type="button" class="icon-btn" aria-label="上一页" title="上一页" data-prev="true" disabled><svg class="lucide lucide-arrow-left" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="m12 19-7-7 7-7"/>
+  <path d="M19 12H5"/>
+</svg></button><button type="button" class="icon-btn" aria-label="下一页" title="下一页" data-next="true"><svg class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M5 12h14"/>
+  <path d="m12 5 7 7-7 7"/>
+</svg></button></span></div><noscript><ol><li>转发：Java 服务管理会话和消息，把问题连同上下文交给检索服务。</li><li>检索：Python 服务检索相关代码片段，由 Agent 辅助组织带来源的回答。</li><li>回引：回答经会话服务回到客户端，逐步展示内容与参考文件的位置。</li></ol></noscript></div></div></div></section><script type="module" src="/blok-ds/_astro/CodeMind.astro_astro_type_script_index_0_lang.DeDGy6za.js"></script><section id="rag" class="rag" data-rag data-mode="B" aria-labelledby="rg-title"><div class="wrap">
+    <div class="rg-heading rg-heading-home"><div class="rg-identity"><p class="rg-byline">CodeMind <span>/</span> 检索增强生成</p>
+      <h2 id="rg-title">RAG <span data-rag-title>纸本校样</span></h2></div>
+      <div class="rg-home-question"><label class="sr" for="rg-case">示例问题</label><span class="rg-select"><select id="rg-case"><option value="drafts">为什么发布后的 RSS 里没有草稿？</option><option value="dates">RSS 条目的标题和发布日期取自哪里？</option></select><svg class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="m6 9 6 6 6-6"/>
+</svg></span>
+        <div class="rg-query-meta"><span class="rg-repo"><svg class="lucide lucide-folder-code" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M10 10.5 8 13l2 2.5"/>
+  <path d="m14 10.5 2 2.5-2 2.5"/>
+  <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2z"/>
+</svg><span>blok-ds</span></span><span class="rg-terms">检索词 <code data-rag-terms>draft · getPosts · rss</code></span></div></div>
+      <div class="rg-switch"><div class="rg-tabs" role="tablist" aria-label="RAG 三种呈现"><button type="button" role="tab" data-rag-mode="A" id="rg-tab-A" aria-controls="rg-panel" aria-selected="false" tabindex="-1"><b>A</b><span>检索地形</span></button><button type="button" role="tab" data-rag-mode="B" id="rg-tab-B" aria-controls="rg-panel" aria-selected="true" tabindex="0"><b>B</b><span>纸本校样</span></button><button type="button" role="tab" data-rag-mode="C" id="rg-tab-C" aria-controls="rg-panel" aria-selected="false" tabindex="-1"><b>C</b><span>光束分选</span></button></div>
+      <a class="rg-detach" data-rag-open href="/blok-ds/rag/" aria-label="单独打开 RAG 方案" title="单独打开 RAG 方案"><svg class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M7 7h10v10"/>
+  <path d="M7 17 17 7"/>
+</svg></a></div></div>
+    
+    <div class="rg-transport"><button class="rg-play" type="button" data-rag-play title="重播流程" aria-label="重播流程" data-playback="ended"><svg class="lucide lucide-play" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/>
+</svg><svg class="lucide lucide-pause" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <rect x="14" y="3" width="5" height="18" rx="1"/>
+  <rect x="5" y="3" width="5" height="18" rx="1"/>
+</svg><svg class="lucide lucide-rotate-ccw" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+  <path d="M3 3v5h5"/>
+</svg><svg class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M5 12h14"/>
+  <path d="m12 5 7 7-7 7"/>
+</svg></button>
+    <div class="rg-stages" role="group" aria-label="RAG 处理阶段"><button type="button" data-rag-stage="0" aria-pressed="false"><i></i><span>分块索引</span></button><button type="button" data-rag-stage="1" aria-pressed="false"><i></i><span>检索片段</span></button><button type="button" data-rag-stage="2" aria-pressed="false"><i></i><span>组装上下文</span></button><button type="button" data-rag-stage="3" aria-pressed="true"><i></i><span>生成与引用</span></button></div></div>
+    <div class="rg-panel" id="rg-panel" role="tabpanel" aria-labelledby="rg-tab-B" tabindex="0">
+      <figure class="rg-figure">
+    <div class="rg-drawing"><canvas data-rag-art role="img" aria-label="镜组版画与源码印在同一张校样上。移动放大镜可查阅纸面，点图可看该片段。"></canvas></div>
+    <figcaption><span class="rg-file-tools">
+      <button type="button" data-art-prev title="上一处来源" aria-label="上一处来源"><svg class="lucide lucide-arrow-left" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="m12 19-7-7 7-7"/>
+  <path d="M19 12H5"/>
+</svg></button>
+      <button type="button" data-art-next title="下一处来源" aria-label="下一处来源"><svg class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M5 12h14"/>
+  <path d="m12 5 7 7-7 7"/>
+</svg></button>
+      <button class="rg-file" type="button" data-art-file data-rag-source="filter"><span>posts.ts · L7, L8</span><svg class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M7 7h10v10"/>
+  <path d="M7 17 17 7"/>
+</svg></button></span>
+      <button type="button" data-art-motion aria-label="暂停图形动效" title="暂停图形动效"><svg class="lucide lucide-pause" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <rect x="14" y="3" width="5" height="18" rx="1"/>
+  <rect x="5" y="3" width="5" height="18" rx="1"/>
+</svg><svg class="lucide lucide-play" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/>
+</svg></button>
+    </figcaption></figure><div class="rg-reading" data-rag-reading><h3 class="rg-caption"><i></i>示例回答</h3><p class="rg-prose">生产构建时，getPosts() 会过滤标记为草稿的<span class="rg-cited">文章。<sup><button class="rg-ref" type="button" data-rag-source="filter" aria-label="查看 src/lib/posts.ts 第 7、8 行">[1]</button></sup></span>RSS 直接使用这份列表，因此订阅里也看不到<span class="rg-cited">草稿。<sup><button class="rg-ref" type="button" data-rag-source="feed" aria-label="查看 src/pages/rss.xml.js 第 11 行">[2]</button></sup></span></p>
+    <ol class="rg-sources"><li>
+    <span class="rg-note-no">[1]</span>
+    <div><button class="rg-ref" type="button" data-rag-source="filter" aria-label="查看 src/lib/posts.ts 第 7、8 行">posts.ts <span>L6–10</span></button><p>开发环境放行草稿，生产环境检查 draft 标记。</p></div>
+  </li><li>
+    <span class="rg-note-no">[2]</span>
+    <div><button class="rg-ref" type="button" data-rag-source="feed" aria-label="查看 src/pages/rss.xml.js 第 11 行">rss.xml.js <span>L9–13</span></button><p>订阅入口复用文章列表的筛选规则。</p></div>
+  </li></ol></div></div>
+    <p class="sr" data-rag-status role="status"></p>
+    <dialog class="rg-dialog" aria-labelledby="rg-source-title"><header><div><span>来源代码 · blok-ds</span><h3 id="rg-source-title"></h3></div><button type="button" class="icon-btn" data-rag-close aria-label="关闭源码" title="关闭"><svg class="lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M18 6 6 18"/>
+  <path d="m6 6 12 12"/>
+</svg></button></header><div class="rg-source-body"></div></dialog>
+    <script type="application/json" data-rag-files>{"src/lib/posts.ts":["import { getCollection, type CollectionEntry } from 'astro:content';","","type Post = CollectionEntry\u003c'posts'>;","","/** 按日期倒序返回文章；草稿只在本地开发时可见。 */","export async function getPosts(): Promise\u003cPost[]> {","  const includeDrafts = import.meta.env.DEV;","  const posts = await getCollection('posts', ({ data }) => includeDrafts || !data.draft);","  return posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());","}"],"src/pages/rss.xml.js":["// @ts-check","/** @typedef {import('astro').APIContext} APIContext */","","import rss from '@astrojs/rss';","import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';","import { getPosts } from '../lib/posts';","import { postPath, url } from '../lib/site';","","/** @param {APIContext} context */","export async function GET(context) {","  const posts = await getPosts();","","  return rss({","    title: SITE_TITLE,","    description: SITE_DESCRIPTION,","    site: new URL(url('/'), context.site ?? 'http://localhost:4321'),","    items: posts.map((post) => ({","      title: post.data.title,","      description: post.data.description ?? '',","      pubDate: post.data.date,","      link: postPath(post.id),","    })),","    customData: '\u003clanguage>zh-CN\u003c/language>',","  });","}"],"src/content.config.ts":["import { defineCollection, z } from 'astro:content';","import { glob } from 'astro/loaders';","","const posts = defineCollection({","  loader: glob({ pattern: '**/*.md', base: './src/content/posts' }),","  schema: ({ image }) => z.object({","    title: z.string(),","    date: z.coerce.date(),","    // 未加引号的 YAML 日期会在校验前被转换，无法识别已经进位的日期。","    updatedDate: z.iso.date({ error: '请用引号填写有效的 YYYY-MM-DD 日期' })","      .transform((date) => new Date(date))","      .optional(),","    description: z.string().optional(),","    listImage: z.object({","      src: image(),","      alt: z.string().trim(),","    }).optional(),","    draft: z.boolean().default(false),","  }),","});","","export const collections = { posts };"]}</script>
+  </div></section><script type="module" src="/blok-ds/_astro/Rag.astro_astro_type_script_index_0_lang.DH6WqK_U.js"></script><section class="widget-section" id="quickwidget" aria-labelledby="widget-title"><div class="workbench" data-library-open="false" data-examples="/blok-ds/showcase/examples/"><header class="qw-top"><div class="qw-brand"><span class="qw-mark"><svg class="lucide lucide-blocks" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M10 22V7a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a1 1 0 0 0-1-1H2"/>
+  <rect x="14" y="2" width="8" height="8" rx="1"/>
+</svg></span><h2 id="widget-title">QuickWidget<span>.</span></h2></div><span class="qw-subtitle">组件创作工作台</span><div class="qw-top-end"><span class="qw-online"><i></i>工作台</span><b>BETA 0.1</b><button type="button" class="icon-btn" aria-label="工作台设置" title="工作台设置" data-settings-open="true"><svg class="lucide lucide-settings" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/>
+  <circle cx="12" cy="12" r="3"/>
+</svg></button></div></header><div class="qw-mobilebar"><button type="button" data-library-toggle aria-expanded="false" aria-controls="qw-library"><b data-mobile-name>新会话</b><span>会话与灵感</span><svg class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="m6 9 6 6 6-6"/>
+</svg></button><button type="button" class="icon-btn" aria-label="新建会话" title="新建会话" data-new-session="true"><svg class="lucide lucide-plus" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M5 12h14"/>
+  <path d="M12 5v14"/>
+</svg></button></div><button class="qw-scrim" type="button" aria-label="收起会话与灵感" data-close-library></button><aside class="qw-library" id="qw-library" aria-label="会话、灵感和创作记录"><div class="qw-shelf"><div class="qw-caption"><h3>会话</h3><button type="button" class="icon-btn" aria-label="新建会话" title="新建会话" data-new-session="true"><svg class="lucide lucide-plus" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M5 12h14"/>
+  <path d="M12 5v14"/>
+</svg></button></div><div class="qw-sessions" data-sessions></div><div class="qw-caption qw-ideas-title"><h3>试试这些灵感</h3><small>EXPLORE</small></div><div class="qw-ideas"><button type="button" class="qw-idea" data-idea="settings"><i><svg class="lucide lucide-layout-panel-top" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <rect width="18" height="7" x="3" y="3" rx="1"/>
+  <rect width="7" height="7" x="3" y="14" rx="1"/>
+  <rect width="7" height="7" x="14" y="14" rx="1"/>
+</svg></i>设置页面<svg class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M7 7h10v10"/>
+  <path d="M7 17 17 7"/>
+</svg></button><button type="button" class="qw-idea" data-idea="timer"><i><svg class="lucide lucide-clock-3" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <circle cx="12" cy="12" r="10"/>
+  <path d="M12 6v6h4"/>
+</svg></i>倒计时<svg class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M7 7h10v10"/>
+  <path d="M7 17 17 7"/>
+</svg></button><button type="button" class="qw-idea" data-idea="rating"><i><svg class="lucide lucide-star" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/>
+</svg></i>评分组件<svg class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M7 7h10v10"/>
+  <path d="M7 17 17 7"/>
+</svg></button><button type="button" class="qw-idea" data-idea="product"><i><svg class="lucide lucide-shopping-bag" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M16 10a4 4 0 0 1-8 0"/>
+  <path d="M3.103 6.034h17.794"/>
+  <path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z"/>
+</svg></i>商品卡片<svg class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M7 7h10v10"/>
+  <path d="M7 17 17 7"/>
+</svg></button></div></div><div class="qw-history"><div class="qw-caption"><h3>创作记录</h3><small data-record-count>00</small></div><div class="qw-records" data-records></div><p class="qw-history-empty" data-history-empty><svg class="lucide lucide-message-square-text" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/>
+  <path d="M7 11h10"/>
+  <path d="M7 15h6"/>
+  <path d="M7 7h8"/>
+</svg>你的创作想法会出现在这里</p></div></aside><form class="qw-composer" data-compose><div class="qw-caption"><label for="qw-prompt">描述你的想法</label><small>YOUR PROMPT</small></div><div class="qw-inputbox"><textarea id="qw-prompt" placeholder="例如：一个简洁的番茄钟，带有开始和暂停按钮…" rows="3" maxlength="2000" aria-describedby="qw-feedback"></textarea><div class="qw-input-actions"><small><span data-char-count>0</span> 字符 · <span data-version-note>v0</span></small><button type="submit" data-generate disabled><span>生成组件</span><svg class="lucide lucide-arrow-up" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="m5 12 7-7 7 7"/>
+  <path d="M12 19V5"/>
+</svg></button></div></div><div class="qw-composer-foot"><span id="qw-feedback" role="status">灵感不必完美，先试试看</span><button type="button" data-counter-idea title="试用计数器示例" aria-label="试用计数器示例"><svg class="lucide lucide-sparkles" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/>
+  <path d="M20 2v4"/>
+  <path d="M22 4h-4"/>
+  <circle cx="4" cy="20" r="2"/>
+</svg></button></div></form><div class="qw-main" aria-label="组件画布" role="region"><div class="qw-toolbar"><div class="view-tabs" role="group" aria-label="工作台视图"><button type="button" data-view="preview" aria-pressed="true"><svg class="lucide lucide-eye" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/>
+  <circle cx="12" cy="12" r="3"/>
+</svg>预览</button><button type="button" data-view="code" aria-pressed="false" disabled><svg class="lucide lucide-code-2" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="m18 16 4-4-4-4"/>
+  <path d="m6 8-4 4 4 4"/>
+  <path d="m14.5 4-5 16"/>
+</svg>代码</button></div><div class="qw-tools"><div class="devices" role="group" aria-label="预览宽度"><button type="button" class="icon-btn" aria-label="桌面视口" title="桌面视口" data-device="desktop" aria-pressed="true"><svg class="lucide lucide-monitor" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <rect width="20" height="14" x="2" y="3" rx="2"/>
+  <line x1="8" x2="16" y1="21" y2="21"/>
+  <line x1="12" x2="12" y1="17" y2="21"/>
+</svg></button><button type="button" class="icon-btn" aria-label="手机视口" title="手机视口" data-device="phone" aria-pressed="false"><svg class="lucide lucide-smartphone" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <rect x="6" y="2" width="12" height="20" rx="2" ry="2"/>
+  <path d="M12 18h.01"/>
+</svg></button></div><button type="button" class="qw-copy" data-copy hidden><svg class="lucide lucide-copy" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+</svg><span>复制代码</span></button><button type="button" class="icon-btn qw-expand" data-expand aria-label="放大画布" title="放大画布" aria-pressed="false"><svg class="lucide lucide-maximize-2" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M15 3h6v6"/>
+  <path d="m21 3-7 7"/>
+  <path d="m3 21 7-7"/>
+  <path d="M9 21H3v-6"/>
+</svg><svg class="lucide lucide-minimize-2" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="m14 10 7-7"/>
+  <path d="M20 10h-6V4"/>
+  <path d="m3 21 7-7"/>
+  <path d="M4 14h6v6"/>
+</svg></button></div></div><div class="preview-shell" data-device-mode="desktop"><div class="qw-viewport" data-output-view="preview"><div class="empty-workbench" data-empty><div class="qw-welcome"><div class="qw-welcome-art" aria-hidden="true"></div><h3>好想法，马上看见 <svg class="lucide lucide-asterisk" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M12 5v14"/>
+  <path d="m18.065 8.496-12.125 7"/>
+  <path d="m5.94 8.504 12.125 7"/>
+</svg></h3><p><span>从左侧</span><span>从下方</span>输入你的创意，开始创作第一个组件。</p><small><svg class="lucide lucide-arrow-down-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="m7 7 10 10"/>
+  <path d="M17 7v10H7"/>
+</svg>从灵感到界面，只差一句话</small></div></div><iframe title="生成组件的沙盒预览" sandbox="allow-scripts" hidden></iframe></div><div class="code-pane" data-output-view="code" hidden><pre tabindex="0" aria-label="组件 HTML 源代码"><code></code></pre></div></div></div><div class="qw-statusbar"><span><svg class="lucide lucide-shield-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
+  <path d="m9 12 2 2 4-4"/>
+</svg>沙盒预览已开启</span><span role="status" class="qw-status-message" data-copy-status></span><span><svg class="lucide lucide-circle-help" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <circle cx="12" cy="12" r="10"/>
+  <path d="M9 9.5a3 2.5 0 016 0c0 2-2 2-3 3.5"/>
+  <path d="M12 17h.01"/>
+</svg>QuickWidget Studio</span></div><dialog class="qw-dialog" data-settings-dialog aria-labelledby="qw-settings-title"><form method="dialog"><div class="qw-caption"><h3 id="qw-settings-title">工作台设置</h3><button aria-label="关闭设置"><svg class="lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M18 6 6 18"/>
+  <path d="m6 6 12 12"/>
+</svg></button></div><label>新会话的预览宽度<select data-default-device><option value="desktop">桌面</option><option value="phone">手机</option></select></label><p>模型响应<span>本地模拟</span></p><button class="qw-primary">完成</button></form></dialog><dialog class="qw-dialog" data-session-dialog aria-labelledby="qw-session-title"><form data-edit-form><h3 id="qw-session-title"></h3><label data-name-label>会话名称<input name="sessionName" maxlength="50" autocomplete="off" required></label><p data-remove-note hidden>本次预览中的会话和创作记录将被移除。</p><div class="qw-dialog-actions"><button type="button" data-cancel-edit>取消</button><button type="submit" class="qw-primary" data-accept-edit>保存</button></div></form></dialog><template id="qw-session-row"><div class="qw-session"><button type="button" class="qw-session-link" data-select-session><b></b><small></small></button><div class="qw-session-actions"><button type="button" class="icon-btn" aria-label="重命名会话" title="重命名会话" data-session-edit="true"><svg class="lucide lucide-pencil" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/>
+  <path d="m15 5 4 4"/>
+</svg></button><button type="button" class="icon-btn" aria-label="删除会话" title="删除会话" data-session-delete="true"><svg class="lucide lucide-trash-2" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M10 11v6"/>
+  <path d="M14 11v6"/>
+  <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/>
+  <path d="M3 6h18"/>
+  <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+</svg></button></div></div></template><template id="qw-record"><div class="qw-record"><span class="qw-avatar"></span><div><small class="qw-byline"><b></b><time></time></small><p></p><button type="button" class="qw-revision" hidden></button></div></div></template></div><div class="qw-foot wrap"><span>私有项目 · 本机单用户 MVP</span><span>本地运行 · 模拟模型响应</span><button type="button" class="text-link" data-evidence><svg class="lucide lucide-file-image" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/>
+  <path d="M14 2v5a1 1 0 0 0 1 1h5"/>
+  <circle cx="10" cy="12" r="2"/>
+  <path d="m20 17-1.296-1.296a2.41 2.41 0 0 0-3.408 0L9 22"/>
+</svg>对照实拍截图</button></div><dialog class="evidence-dialog" aria-labelledby="evidence-title"><div class="dialog-head"><h2 id="evidence-title">QuickWidget 本地实拍</h2><button type="button" class="icon-btn" aria-label="关闭" title="关闭" data-close="true"><svg class="lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M18 6 6 18"/>
+  <path d="m6 6 12 12"/>
+</svg></button></div><div class="evidence-tabs" role="group" aria-label="QuickWidget 实拍"><button type="button" data-plate="0" data-image="/blok-ds/_astro/quickwidget-workbench.CZhtuMHc.png" data-caption="QuickWidget 本地工作台的空会话实拍。" data-alt="QuickWidget 实拍，左侧会话栏和右侧空白预览">空态</button><button type="button" data-plate="1" data-image="/blok-ds/_astro/quickwidget-preview-fixture.sSbHJW4X.png" data-caption="本地运行 · 模拟模型响应。计数器预览实拍。" data-alt="QuickWidget 本地预览，已生成极简计数器">预览</button><button type="button" data-plate="2" data-image="/blok-ds/_astro/quickwidget-code-fixture.DWiGePLd.png" data-caption="本地运行 · 模拟模型响应。同一会话的代码页实拍。" data-alt="QuickWidget 本地代码视图展示单文件 HTML">代码</button></div><figure><img data-proof-image alt=""><figcaption><span data-proof-caption></span><a href="https://github.com/shortlight5980/blok-ds/issues/57" target="_blank" rel="noreferrer">Issue #57 <svg class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M7 7h10v10"/>
+  <path d="M7 17 17 7"/>
+</svg></a></figcaption></figure></dialog><script type="module">var e=document.querySelector(`.evidence-dialog`),t=e.querySelector(`img`),n=[...e.querySelectorAll(`[data-plate]`)];function r(r){t.alt=r.dataset.alt,t.src=r.dataset.image,e.querySelector(`[data-proof-caption]`).textContent=r.dataset.caption,n.forEach(e=>e.setAttribute(`aria-pressed`,String(e===r)))}n.forEach(e=>e.addEventListener(`click`,()=>r(e))),document.querySelector(`[data-evidence]`).addEventListener(`click`,()=>{r(n[0]),e.showModal()}),e.querySelector(`[data-close]`).addEventListener(`click`,()=>e.close()),e.addEventListener(`click`,t=>{if(t.target!==e)return;let n=e.getBoundingClientRect();(t.clientX<n.left||t.clientX>n.right||t.clientY<n.top||t.clientY>n.bottom)&&e.close()});</script></section><script type="module" src="/blok-ds/_astro/QuickWidget.astro_astro_type_script_index_0_lang.Biwumo6P.js"></script></main><footer class="site-footer"><div class="wrap"><span>JunweiLi</span><a href="/blok-ds/blog/">博客 <svg class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M5 12h14"/>
+  <path d="m12 5 7 7-7 7"/>
+</svg></a><a href="/blok-ds/rss.xml">RSS <svg class="lucide lucide-rss" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M4 11a9 9 0 0 1 9 9"/>
+  <path d="M4 4a16 16 0 0 1 16 16"/>
+  <circle cx="5" cy="19" r="1"/>
+</svg></a><a href="#codemind">回到顶部 ↑</a></div></footer></body></html>

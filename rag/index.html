@@ -1,0 +1,92 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><script>
+  (() => {
+    let theme;
+    try { theme = localStorage.getItem('blok-theme'); } catch {}
+    document.documentElement.dataset.theme = theme === 'dark' || theme === 'light'
+      ? theme : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  })();
+</script><title>CodeMind 检索手记 · JunweiLi</title><meta name="description" content="沿着示例问题查看代码分块、检索、上下文和回答的来源。"><meta name="author" content="JunweiLi"><link rel="canonical" href="https://shortlight5980.github.io/blok-ds/rag/"><link rel="icon" href="/blok-ds/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="JunweiLi" href="https://shortlight5980.github.io/blok-ds/rss.xml"><meta property="og:type" content="website"><meta property="og:title" content="CodeMind 检索手记 · JunweiLi"><meta property="og:description" content="沿着示例问题查看代码分块、检索、上下文和回答的来源。"><meta property="og:site_name" content="JunweiLi"><meta property="og:url" content="https://shortlight5980.github.io/blok-ds/rag/"><meta property="og:image" content="https://shortlight5980.github.io/blok-ds/og-image.png"><meta property="og:image:alt" content="JunweiLi"><meta name="twitter:card" content="summary"><meta name="generator" content="Astro v7.4.13"><link rel="stylesheet" href="/blok-ds/_astro/Rag.UrOwxHpV.css"></head><body data-rag-standalone="true"><a class="skip" href="#rag">跳到正文</a><header class="mast"><div class="wrap navline"><a class="brand" href="/blok-ds/" aria-label="JunweiLi 项目首页"><span class="brand-mark" aria-hidden="true">jl</span><span>JunweiLi</span></a><nav class="site-nav" aria-label="站点导航"><a href="/blok-ds/#rag" data-rag-home="true">项目</a><a href="/blok-ds/blog/">博客</a></nav><div class="nav-end"><button class="icon-btn theme" type="button" data-theme-toggle hidden aria-label="夜间模式" aria-pressed="false" title="夜间模式"><svg class="lucide lucide-sun" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <circle cx="12" cy="12" r="4"/>
+  <path d="M12 2v2"/>
+  <path d="M12 20v2"/>
+  <path d="m4.93 4.93 1.41 1.41"/>
+  <path d="m17.66 17.66 1.41 1.41"/>
+  <path d="M2 12h2"/>
+  <path d="M20 12h2"/>
+  <path d="m6.34 17.66-1.41 1.41"/>
+  <path d="m19.07 4.93-1.41 1.41"/>
+</svg><svg class="lucide lucide-moon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/>
+</svg></button><script type="module">var e=document.documentElement,t=matchMedia(`(prefers-color-scheme: dark)`),n=document.querySelector(`[data-theme-toggle]`),r=n.querySelector(`[data-theme-toggle-label]`);function i(){let t=e.dataset.theme===`dark`;n.setAttribute(`aria-pressed`,String(t)),r&&(r.textContent=t?`夜间模式`:`浅色模式`)}var a=null;try{a=localStorage.getItem(`blok-theme`)}catch{}n.addEventListener(`click`,()=>{a=e.dataset.theme===`dark`?`light`:`dark`,e.dataset.theme=a;try{localStorage.setItem(`blok-theme`,a)}catch{}i()}),t.addEventListener(`change`,()=>{a!==`light`&&a!==`dark`&&(e.dataset.theme=t.matches?`dark`:`light`,i())}),i(),n.hidden=!1;</script></div></div></header><main><section id="rag" class="rag" data-rag data-mode="B" aria-labelledby="rg-title"><div class="wrap">
+    <div class="rg-heading"><div class="rg-identity"><p class="rg-byline">CodeMind <span>/</span> 检索增强生成</p>
+      <h1 id="rg-title">RAG <span data-rag-title>纸本校样</span></h1></div>
+      
+      <div class="rg-switch"><div class="rg-tabs" role="tablist" aria-label="RAG 三种呈现"><button type="button" role="tab" data-rag-mode="A" id="rg-tab-A" aria-controls="rg-panel" aria-selected="false" tabindex="-1"><b>A</b><span>检索地形</span></button><button type="button" role="tab" data-rag-mode="B" id="rg-tab-B" aria-controls="rg-panel" aria-selected="true" tabindex="0"><b>B</b><span>纸本校样</span></button><button type="button" role="tab" data-rag-mode="C" id="rg-tab-C" aria-controls="rg-panel" aria-selected="false" tabindex="-1"><b>C</b><span>光束分选</span></button></div>
+      </div></div>
+    <div class="rg-query"><div class="rg-query-label"><svg class="lucide lucide-search" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="m21 21-4.34-4.34"/>
+  <circle cx="11" cy="11" r="8"/>
+</svg><label for="rg-case">示例问题</label></div><span class="rg-select"><select id="rg-case"><option value="drafts">为什么发布后的 RSS 里没有草稿？</option><option value="dates">RSS 条目的标题和发布日期取自哪里？</option></select><svg class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="m6 9 6 6 6-6"/>
+</svg></span><span class="rg-repo"><svg class="lucide lucide-folder-code" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M10 10.5 8 13l2 2.5"/>
+  <path d="m14 10.5 2 2.5-2 2.5"/>
+  <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2z"/>
+</svg><span>blok-ds</span></span></div>
+    <div class="rg-transport"><button class="rg-play" type="button" data-rag-play title="重播流程" aria-label="重播流程" data-playback="ended"><svg class="lucide lucide-play" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/>
+</svg><svg class="lucide lucide-pause" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <rect x="14" y="3" width="5" height="18" rx="1"/>
+  <rect x="5" y="3" width="5" height="18" rx="1"/>
+</svg><svg class="lucide lucide-rotate-ccw" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+  <path d="M3 3v5h5"/>
+</svg><svg class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M5 12h14"/>
+  <path d="m12 5 7 7-7 7"/>
+</svg></button>
+    <div class="rg-stages" role="group" aria-label="RAG 处理阶段"><button type="button" data-rag-stage="0" aria-pressed="false"><i></i><span>分块索引</span></button><button type="button" data-rag-stage="1" aria-pressed="false"><i></i><span>检索片段</span></button><button type="button" data-rag-stage="2" aria-pressed="false"><i></i><span>组装上下文</span></button><button type="button" data-rag-stage="3" aria-pressed="true"><i></i><span>生成与引用</span></button></div></div>
+    <div class="rg-panel" id="rg-panel" role="tabpanel" aria-labelledby="rg-tab-B" tabindex="0">
+      <figure class="rg-figure">
+    <div class="rg-drawing"><canvas data-rag-art role="img" aria-label="镜组版画与源码印在同一张校样上。移动放大镜可查阅纸面，点图可看该片段。"></canvas></div>
+    <figcaption><span class="rg-file-tools">
+      <button type="button" data-art-prev title="上一处来源" aria-label="上一处来源"><svg class="lucide lucide-arrow-left" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="m12 19-7-7 7-7"/>
+  <path d="M19 12H5"/>
+</svg></button>
+      <button type="button" data-art-next title="下一处来源" aria-label="下一处来源"><svg class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M5 12h14"/>
+  <path d="m12 5 7 7-7 7"/>
+</svg></button>
+      <button class="rg-file" type="button" data-art-file data-rag-source="filter"><span>posts.ts · L7, L8</span><svg class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M7 7h10v10"/>
+  <path d="M7 17 17 7"/>
+</svg></button></span>
+      <button type="button" data-art-motion aria-label="暂停图形动效" title="暂停图形动效"><svg class="lucide lucide-pause" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <rect x="14" y="3" width="5" height="18" rx="1"/>
+  <rect x="5" y="3" width="5" height="18" rx="1"/>
+</svg><svg class="lucide lucide-play" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/>
+</svg></button>
+    </figcaption></figure><div class="rg-reading" data-rag-reading><h3 class="rg-caption"><i></i>示例回答</h3><p class="rg-prose">生产构建时，getPosts() 会过滤标记为草稿的<span class="rg-cited">文章。<sup><button class="rg-ref" type="button" data-rag-source="filter" aria-label="查看 src/lib/posts.ts 第 7、8 行">[1]</button></sup></span>RSS 直接使用这份列表，因此订阅里也看不到<span class="rg-cited">草稿。<sup><button class="rg-ref" type="button" data-rag-source="feed" aria-label="查看 src/pages/rss.xml.js 第 11 行">[2]</button></sup></span></p>
+    <ol class="rg-sources"><li>
+    <span class="rg-note-no">[1]</span>
+    <div><button class="rg-ref" type="button" data-rag-source="filter" aria-label="查看 src/lib/posts.ts 第 7、8 行">posts.ts <span>L6–10</span></button><p>开发环境放行草稿，生产环境检查 draft 标记。</p></div>
+  </li><li>
+    <span class="rg-note-no">[2]</span>
+    <div><button class="rg-ref" type="button" data-rag-source="feed" aria-label="查看 src/pages/rss.xml.js 第 11 行">rss.xml.js <span>L9–13</span></button><p>订阅入口复用文章列表的筛选规则。</p></div>
+  </li></ol></div></div>
+    <p class="sr" data-rag-status role="status"></p>
+    <dialog class="rg-dialog" aria-labelledby="rg-source-title"><header><div><span>来源代码 · blok-ds</span><h3 id="rg-source-title"></h3></div><button type="button" class="icon-btn" data-rag-close aria-label="关闭源码" title="关闭"><svg class="lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M18 6 6 18"/>
+  <path d="m6 6 12 12"/>
+</svg></button></header><div class="rg-source-body"></div></dialog>
+    <script type="application/json" data-rag-files>{"src/lib/posts.ts":["import { getCollection, type CollectionEntry } from 'astro:content';","","type Post = CollectionEntry\u003c'posts'>;","","/** 按日期倒序返回文章；草稿只在本地开发时可见。 */","export async function getPosts(): Promise\u003cPost[]> {","  const includeDrafts = import.meta.env.DEV;","  const posts = await getCollection('posts', ({ data }) => includeDrafts || !data.draft);","  return posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());","}"],"src/pages/rss.xml.js":["// @ts-check","/** @typedef {import('astro').APIContext} APIContext */","","import rss from '@astrojs/rss';","import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';","import { getPosts } from '../lib/posts';","import { postPath, url } from '../lib/site';","","/** @param {APIContext} context */","export async function GET(context) {","  const posts = await getPosts();","","  return rss({","    title: SITE_TITLE,","    description: SITE_DESCRIPTION,","    site: new URL(url('/'), context.site ?? 'http://localhost:4321'),","    items: posts.map((post) => ({","      title: post.data.title,","      description: post.data.description ?? '',","      pubDate: post.data.date,","      link: postPath(post.id),","    })),","    customData: '\u003clanguage>zh-CN\u003c/language>',","  });","}"],"src/content.config.ts":["import { defineCollection, z } from 'astro:content';","import { glob } from 'astro/loaders';","","const posts = defineCollection({","  loader: glob({ pattern: '**/*.md', base: './src/content/posts' }),","  schema: ({ image }) => z.object({","    title: z.string(),","    date: z.coerce.date(),","    // 未加引号的 YAML 日期会在校验前被转换，无法识别已经进位的日期。","    updatedDate: z.iso.date({ error: '请用引号填写有效的 YYYY-MM-DD 日期' })","      .transform((date) => new Date(date))","      .optional(),","    description: z.string().optional(),","    listImage: z.object({","      src: image(),","      alt: z.string().trim(),","    }).optional(),","    draft: z.boolean().default(false),","  }),","});","","export const collections = { posts };"]}</script>
+  </div></section><script type="module" src="/blok-ds/_astro/Rag.astro_astro_type_script_index_0_lang.DH6WqK_U.js"></script></main><footer class="site-footer"><div class="wrap"><span>JunweiLi</span><a href="/blok-ds/blog/">博客 <svg class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M5 12h14"/>
+  <path d="m12 5 7 7-7 7"/>
+</svg></a><a href="/blok-ds/rss.xml">RSS <svg class="lucide lucide-rss" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M4 11a9 9 0 0 1 9 9"/>
+  <path d="M4 4a16 16 0 0 1 16 16"/>
+  <circle cx="5" cy="19" r="1"/>
+</svg></a><a href="#rag">回到顶部 ↑</a></div></footer></body></html>

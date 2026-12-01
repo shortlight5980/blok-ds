@@ -1,0 +1,235 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>为这次体验评分</title>
+  <style>/* ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+ */
+* { box-sizing: border-box; }
+:root {
+  color-scheme: light;
+  font: 15px/1.5 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  padding: 24px;
+  -webkit-font-smoothing: antialiased;
+}
+h1, p, figure, fieldset { margin: 0; }
+fieldset { min-width: 0; padding: 0; border: 0; }
+h1 { font-size: 22px; line-height: 1.22; }
+button, input { font: inherit; }
+button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+button:focus-visible, input:focus-visible { outline: 3px solid var(--focus, #3875af); outline-offset: 3px; }
+.lucide { display: inline-block; width: 20px; height: 20px; flex: none; stroke-width: 1.7; }
+.mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-variant-numeric: tabular-nums; }
+.sr {
+  position: absolute; width: 1px; height: 1px; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+[hidden] { display: none !important; }
+@media (max-width: 500px) { body { padding: 16px; } }
+@media (max-height: 370px) { body { padding-block: 10px; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0s !important; transition-duration: 0s !important; }
+}
+</style>
+  <style>
+    body { --ink: #472a32; --accent: #aa364e; --focus: #853f62; background: #ecdfdf; color: var(--ink); }
+    main { width: min(100%, 422px); filter: drop-shadow(0 2px 1px #7a495022) drop-shadow(0 13px 14px #603e481c); }
+    .paper {
+      position: relative; background-color: #fffaf1; border-radius: 5px 5px 0 0;
+      background-image: repeating-linear-gradient(0deg, transparent 0 3px, #97795606 3px 4px);
+      padding: 29px 28px 22px; overflow: hidden;
+    }
+    .paper::before { content: ""; position: absolute; left: 0; top: 0; right: 0; height: 5px; background: repeating-linear-gradient(125deg,#a64356 0 9px,transparent 9px 17px,#738aa2 17px 26px,transparent 26px 34px); }
+    header { position: relative; display: grid; grid-template-columns: minmax(0,1fr) 67px; align-items: center; gap: 10px; }
+    time { display: block; margin-bottom: 7px; color: #80686b; font-size: 11px; }
+    h1 { font-family: "Songti SC", "Noto Serif CJK SC", SimSun, serif; font-size: 27px; font-weight: 700; line-height: 1.35; }
+    .stamp { position: relative; width: 65px; height: 75px; display: grid; place-items: center; color: #823349; background: #edc3bb; transform: rotate(7deg);
+      mask: linear-gradient(#000 0 0) center / calc(100% - 8px) calc(100% - 8px) no-repeat,
+        radial-gradient(circle at 4px 4px, #000 3.5px, transparent 3.8px) 0 0 / 8px 8px repeat;
+    }
+    .stamp::before { content: ""; position: absolute; inset: 7px; border: 1px solid #ad6975; }
+    .stamp .lucide { display: none; width: 35px; height: 35px; stroke-width: 1.55; }
+    .stamp[data-face="0"] .lucide-star, .stamp[data-face="1"] .lucide-frown, .stamp[data-face="2"] .lucide-annoyed,
+    .stamp[data-face="3"] .lucide-meh, .stamp[data-face="4"] .lucide-smile, .stamp[data-face="5"] .lucide-laugh { display: block; }
+    .stars { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); margin-top: 21px; }
+    .stars button { height: 56px; background: transparent; color: #956d72; border-radius: 3px; }
+    .stars .lucide { width: 39px; height: 39px; stroke-width: 1.25; fill: transparent; transition: fill .14s, color .14s, transform .18s; }
+    .stars .lit { color: var(--accent); } .stars .lit .lucide { fill: #d97278; }
+    .stars button:focus-visible .lucide, .stars button:active .lucide { transform: translateY(-2px); }
+    @media (hover: hover) { .stars button:hover .lucide { transform: translateY(-3px) rotate(-5deg); } }
+    footer {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 63px; padding: 9px 28px;
+      border-radius: 0 0 5px 5px; color: #744351; background: #faeee5;
+      background-image: repeating-linear-gradient(90deg,#ba9390 0 5px, transparent 5px 9px); background-size: auto 1px; background-repeat: repeat-x;
+      mask: radial-gradient(circle 7px at 0 0, transparent 6px, #000 7px) left / 51% 100% no-repeat,
+        radial-gradient(circle 7px at 100% 0, transparent 6px, #000 7px) right / 51% 100% no-repeat;
+    }
+    .reply { display: flex; align-items: center; gap: 7px; font-size: 13px; }
+    .reply .lucide { width: 16px; height: 16px; }
+    output { font: 600 19px/1 ui-monospace, monospace; }
+    @media (max-width: 370px) {
+      .paper { padding: 22px 18px 15px; } h1 { font-size: 22px; }
+      header { grid-template-columns: minmax(0,1fr) 54px; } .stamp { width: 51px; height: 61px; }
+      .stars .lucide { width: 32px; height: 32px; } .stars { margin-top: 17px; } footer { padding-inline: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <main aria-labelledby="title">
+    <div class="paper">
+      <header>
+        <div><time class="mono" id="date"></time><h1 id="title">为这次体验评分</h1></div>
+        <div class="stamp" data-face="0" aria-hidden="true"><svg class="lucide lucide-star" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path>
+</svg><svg class="lucide lucide-frown" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M15 10V9"></path>
+  <path d="M9 10V9"></path>
+  <path d="M9 16a5 5 0 016 0"></path>
+  <circle cx="12" cy="12" r="10"></circle>
+</svg><svg class="lucide lucide-annoyed" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M14 10h2"></path>
+  <path d="M8 10h2"></path>
+  <path d="M8 16h8"></path>
+  <circle cx="12" cy="12" r="10"></circle>
+</svg><svg class="lucide lucide-meh" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M15 10V9"></path>
+  <path d="M8 16h8"></path>
+  <path d="M9 10V9"></path>
+  <circle cx="12" cy="12" r="10"></circle>
+</svg><svg class="lucide lucide-smile" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M15 10V9"></path>
+  <path d="M16.472 15a6 6 0 01-8.943 0"></path>
+  <path d="M9 10V9"></path>
+  <circle cx="12" cy="12" r="10"></circle>
+</svg><svg class="lucide lucide-laugh" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M15 10V9"></path>
+  <path d="M7.084 14.302a5.12 5.12 0 009.833 0 .24.24 0 00-.235-.302H7.32a.24.24 0 00-.235.302"></path>
+  <path d="M9 10V9"></path>
+  <circle cx="12" cy="12" r="10"></circle>
+</svg></div>
+      </header>
+      <div class="stars" role="group" aria-label="评分">
+        <button type="button" value="1" aria-label="1 星" title="1 星" aria-pressed="false"><svg class="lucide lucide-star" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path>
+</svg></button>
+        <button type="button" value="2" aria-label="2 星" title="2 星" aria-pressed="false"><svg class="lucide lucide-star" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path>
+</svg></button>
+        <button type="button" value="3" aria-label="3 星" title="3 星" aria-pressed="false"><svg class="lucide lucide-star" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path>
+</svg></button>
+        <button type="button" value="4" aria-label="4 星" title="4 星" aria-pressed="false"><svg class="lucide lucide-star" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path>
+</svg></button>
+        <button type="button" value="5" aria-label="5 星" title="5 星" aria-pressed="false"><svg class="lucide lucide-star" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path>
+</svg></button>
+      </div>
+    </div>
+    <footer><span class="reply"><svg class="lucide lucide-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M20 6 9 17l-5-5"></path>
+</svg><span id="reply">尚未评分</span></span><output aria-label="当前评分">· / 5</output></footer>
+  </main>
+  <script>
+    const stars = [...document.querySelectorAll('.stars button')];
+    const faces = ['尚未评分', '很不满意', '不太满意', '一般', '满意', '非常满意'];
+    const stamp = document.querySelector('.stamp');
+    const mark = document.querySelector('.reply .lucide');
+    const date = document.querySelector('#date');
+    const today = new Date();
+    const day = [today.getFullYear(), today.getMonth() + 1, today.getDate()].map(n => String(n).padStart(2, '0'));
+    date.dateTime = day.join('-'); date.textContent = day.join('.');
+    let selected = 0;
+    function preview(value) {
+      stars.forEach(star => star.classList.toggle('lit', Number(star.value) <= value));
+      stamp.dataset.face = String(value);
+      document.querySelector('#reply').textContent = faces[value];
+      mark.toggleAttribute('hidden', !selected || value !== selected);
+    }
+    function choose(value) {
+      selected = value;
+      stars.forEach(star => star.setAttribute('aria-pressed', String(Number(star.value) === value)));
+      document.querySelector('output').value = value + ' / 5';
+      preview(value);
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        stamp.animate([{ transform: 'rotate(7deg) scale(1.1)' }, { transform: 'rotate(7deg) scale(.96)' }, { transform: 'rotate(7deg)' }], { duration: 260 });
+      }
+    }
+    stars.forEach((star, index) => {
+      star.onpointerenter = event => { if (event.pointerType !== 'touch') preview(index + 1); };
+      star.onfocus = () => preview(index + 1);
+      star.onblur = () => preview(selected);
+      star.onclick = () => choose(index + 1);
+      star.onkeydown = event => {
+        const positions = { ArrowLeft: Math.max(0, index - 1), ArrowRight: Math.min(4, index + 1), Home: 0, End: 4 };
+        if (!(event.key in positions)) return;
+        event.preventDefault();
+        const next = positions[event.key]; stars[next].focus(); choose(next + 1);
+      };
+    });
+    document.querySelector('.stars').onpointerleave = () => preview(selected);
+    preview(0);
+  </script>
+
+
+</body></html>
