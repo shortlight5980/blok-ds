@@ -1,0 +1,101 @@
+---
+import Icon from './Icon.astro';
+import IconButton from './IconButton.astro';
+import Evidence from './Evidence.astro';
+import { url } from '../../lib/site';
+import { ideas } from '../../showcase/widget-ideas.mjs';
+import '../../showcase/workbench.css';
+---
+<section class="widget-section" id="quickwidget" aria-labelledby="widget-title">
+  <div class="workbench" data-library-open="false" data-examples={url('/showcase/examples/')}>
+    <header class="qw-top">
+      <div class="qw-brand"><span class="qw-mark"><Icon name="blocks" /></span><h2 id="widget-title">QuickWidget<span>.</span></h2></div>
+      <span class="qw-subtitle">组件创作工作台</span>
+      <div class="qw-top-end"><span class="qw-online"><i></i>工作台</span><b>BETA 0.1</b><IconButton name="settings" label="工作台设置" data-settings-open /></div>
+    </header>
+    <div class="qw-mobilebar">
+      <button type="button" data-library-toggle aria-expanded="false" aria-controls="qw-library"><b data-mobile-name>新会话</b><span>会话与灵感</span><Icon name="chevron-down" /></button>
+      <IconButton name="plus" label="新建会话" data-new-session />
+    </div>
+    <button class="qw-scrim" type="button" aria-label="收起会话与灵感" data-close-library></button>
+    <aside class="qw-library" id="qw-library" aria-label="会话、灵感和创作记录">
+      <div class="qw-shelf">
+        <div class="qw-caption"><h3>会话</h3><IconButton name="plus" label="新建会话" data-new-session /></div>
+        <div class="qw-sessions" data-sessions></div>
+        <div class="qw-caption qw-ideas-title"><h3>试试这些灵感</h3><small>EXPLORE</small></div>
+        <div class="qw-ideas">{ideas.map(idea =>
+          <button type="button" class="qw-idea" data-idea={idea.id}><i><Icon name={idea.icon} /></i>{idea.title}<Icon name="arrow-up-right" /></button>
+        )}</div>
+      </div>
+      <div class="qw-history">
+        <div class="qw-caption"><h3>创作记录</h3><small data-record-count>00</small></div>
+        <div class="qw-records" data-records></div>
+        <p class="qw-history-empty" data-history-empty><Icon name="message-square-text" />你的创作想法会出现在这里</p>
+      </div>
+    </aside>
+    <form class="qw-composer" data-compose>
+      <div class="qw-caption"><label for="qw-prompt">描述你的想法</label><small>YOUR PROMPT</small></div>
+      <div class="qw-inputbox">
+        <textarea id="qw-prompt" placeholder="例如：一个简洁的番茄钟，带有开始和暂停按钮…" rows="3" maxlength="2000" aria-describedby="qw-feedback"></textarea>
+        <div class="qw-input-actions"><small><span data-char-count>0</span> 字符 · <span data-version-note>v0</span></small>
+          <button type="submit" data-generate disabled><span>生成组件</span><Icon name="arrow-up" /></button>
+        </div>
+      </div>
+      <div class="qw-composer-foot"><span id="qw-feedback" role="status">灵感不必完美，先试试看</span>
+        <button type="button" data-counter-idea title="试用计数器示例" aria-label="试用计数器示例"><Icon name="sparkles" /></button>
+      </div>
+    </form>
+    <div class="qw-main" aria-label="组件画布" role="region">
+      <div class="qw-toolbar">
+        <div class="view-tabs" role="group" aria-label="工作台视图">
+          <button type="button" data-view="preview" aria-pressed="true"><Icon name="eye" />预览</button>
+          <button type="button" data-view="code" aria-pressed="false" disabled><Icon name="code-2" />代码</button>
+        </div>
+        <div class="qw-tools">
+          <div class="devices" role="group" aria-label="预览宽度">
+            <IconButton name="monitor" label="桌面视口" data-device="desktop" aria-pressed="true" />
+            <IconButton name="smartphone" label="手机视口" data-device="phone" aria-pressed="false" />
+          </div>
+          <button type="button" class="qw-copy" data-copy hidden><Icon name="copy" /><span>复制代码</span></button>
+          <button type="button" class="icon-btn qw-expand" data-expand aria-label="放大画布" title="放大画布" aria-pressed="false">
+            <Icon name="maximize-2" /><Icon name="minimize-2" />
+          </button>
+        </div>
+      </div>
+      <div class="preview-shell" data-device-mode="desktop">
+        <div class="qw-viewport" data-output-view="preview">
+          <div class="empty-workbench" data-empty><div class="qw-welcome"><div class="qw-welcome-art" aria-hidden="true"></div>
+            <h3>好想法，马上看见 <Icon name="asterisk" /></h3><p><span>从左侧</span><span>从下方</span>输入你的创意，开始创作第一个组件。</p>
+            <small><Icon name="arrow-down-right" />从灵感到界面，只差一句话</small>
+          </div></div>
+          <iframe title="生成组件的沙盒预览" sandbox="allow-scripts" hidden></iframe>
+        </div>
+        <div class="code-pane" data-output-view="code" hidden><pre tabindex="0" aria-label="组件 HTML 源代码"><code></code></pre></div>
+      </div>
+    </div>
+    <div class="qw-statusbar"><span><Icon name="shield-check" />沙盒预览已开启</span><span role="status" class="qw-status-message" data-copy-status></span><span><Icon name="circle-help" />QuickWidget Studio</span></div>
+    <dialog class="qw-dialog" data-settings-dialog aria-labelledby="qw-settings-title"><form method="dialog">
+      <div class="qw-caption"><h3 id="qw-settings-title">工作台设置</h3><button aria-label="关闭设置"><Icon name="x" /></button></div>
+      <label>新会话的预览宽度<select data-default-device><option value="desktop">桌面</option><option value="phone">手机</option></select></label>
+      <p>模型响应<span>本地模拟</span></p><button class="qw-primary">完成</button>
+    </form></dialog>
+    <dialog class="qw-dialog" data-session-dialog aria-labelledby="qw-session-title"><form data-edit-form>
+      <h3 id="qw-session-title"></h3><label data-name-label>会话名称<input name="sessionName" maxlength="50" autocomplete="off" required /></label>
+      <p data-remove-note hidden>本次预览中的会话和创作记录将被移除。</p>
+      <div class="qw-dialog-actions"><button type="button" data-cancel-edit>取消</button><button type="submit" class="qw-primary" data-accept-edit>保存</button></div>
+    </form></dialog>
+    <template id="qw-session-row"><div class="qw-session">
+      <button type="button" class="qw-session-link" data-select-session><b></b><small></small></button>
+      <div class="qw-session-actions"><IconButton name="pencil" label="重命名会话" data-session-edit /><IconButton name="trash-2" label="删除会话" data-session-delete /></div>
+    </div></template>
+    <template id="qw-record"><div class="qw-record"><span class="qw-avatar"></span><div><small class="qw-byline"><b></b><time></time></small><p></p><button type="button" class="qw-revision" hidden></button></div></div></template>
+  </div>
+  <div class="qw-foot wrap"><span>私有项目 · 本机单用户 MVP</span><span>本地运行 · 模拟模型响应</span>
+    <button type="button" class="text-link" data-evidence><Icon name="file-image" />对照实拍截图</button>
+  </div>
+  <Evidence />
+</section>
+<script>
+  import { mountWidget } from '../../showcase/widget.mjs';
+  mountWidget(document.querySelector('.workbench'), matchMedia('(prefers-reduced-motion: reduce)'));
+</script>

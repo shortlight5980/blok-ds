@@ -1,0 +1,42 @@
+---
+import { AUTHOR, SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import { url } from '../lib/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+  type?: 'website' | 'article';
+}
+const { title, description = SITE_DESCRIPTION, type = 'website', noindex = false } = Astro.props;
+const pageTitle = title ? `${title} · ${SITE_TITLE}` : SITE_TITLE;
+const origin = Astro.site ?? Astro.url;
+const canonical = new URL(Astro.url.pathname, origin);
+---
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<script is:inline>
+  (() => {
+    let theme;
+    try { theme = localStorage.getItem('blok-theme'); } catch {}
+    document.documentElement.dataset.theme = theme === 'dark' || theme === 'light'
+      ? theme : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  })();
+</script>
+<title>{pageTitle}</title>
+<meta name="description" content={description} />
+<meta name="author" content={AUTHOR} />
+{noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+<link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
+<link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href={new URL(url('/rss.xml'), origin)} />
+<meta property="og:type" content={type} />
+<meta property="og:title" content={pageTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:site_name" content={SITE_TITLE} />
+{!noindex && <>
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={new URL(url('/og-image.png'), origin)} />
+  <meta property="og:image:alt" content={SITE_TITLE} />
+</>}
+<meta name="twitter:card" content="summary" />
+<meta name="generator" content={Astro.generator} />

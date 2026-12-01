@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>偏好设置</title>
+  <link rel="stylesheet" href="base.css">
+  <style>
+    body {
+      --paper: #fdfefa; --ink: #1e3735; --soft: #dce8e0; --line: #d7e2dc; --accent: #317565; --sub: #546c62;
+      background: #dee9e5; color: var(--ink); transition: background-color .35s, color .3s;
+    }
+    body.dark {
+      color-scheme: dark; --paper: #1f302f; --ink: #eff3e9; --soft: #364a45; --line: #43564e; --accent: #83c8af; --sub: #bdcbc0;
+      background: #233735; --focus: #a1e0d0;
+    }
+    main {
+      width: min(100%, 432px); border: 1px solid var(--line); border-radius: 8px; background: var(--paper);
+      box-shadow: 0 2px 4px #22352c0c, 0 18px 38px -18px #24423750; transition: background-color .3s, border-color .3s;
+    }
+    header { display: flex; align-items: center; gap: 10px; padding: 22px 23px 17px; }
+    header > .lucide { width: 19px; color: var(--accent); }
+    h1 { font-size: 21px; }
+    .mode { display: flex; align-items: center; gap: 5px; margin-left: auto; color: var(--sub); font-size: 12px; }
+    .mode .lucide { width: 15px; height: 15px; }
+    .mode .lucide-moon, .dark .mode .lucide-sun { display: none; }
+    .dark .mode .lucide-moon { display: block; }
+    .scene { position: relative; isolation: isolate; margin: 0 22px; overflow: hidden; aspect-ratio: 2.65; border-radius: 4px; background: #3c6381; }
+    .scene img { display: block; width: 100%; height: 100%; object-fit: cover; transition: filter .45s; }
+    .scene::after { content: ""; position: absolute; z-index: 0; inset: 0; background: #23579b; mix-blend-mode: color; opacity: 0; transition: opacity .45s; pointer-events: none; }
+    .dark .scene img { filter: saturate(.45) brightness(.62) contrast(1.18); } .dark .scene::after { opacity: .86; }
+    .notice { position: absolute; z-index: 1; left: 11px; bottom: 10px; display: flex; align-items: center; gap: 7px; padding: 5px 9px; border-radius: 4px; background: #fdfefaed; color: #30453e; font-size: 11px; box-shadow: 0 2px 5px #0d211f23; transition: opacity .22s, transform .22s; }
+    .notice .lucide { width: 13px; height: 13px; }
+    .dark .notice { background: #20332eeb; color: #e5eee6; }
+    .notice[aria-hidden=true] { opacity: 0; transform: translateY(6px); }
+    .rows { padding: 4px 22px 9px; }
+    .row { display: flex; align-items: center; gap: 12px; position: relative; min-height: 63px; cursor: pointer; }
+    .row + .row { border-top: 1px solid var(--line); }
+    .row > .lucide { color: var(--sub); width: 18px; height: 18px; }
+    .row strong { font-size: 15px; font-weight: 550; }
+    .row input { position: absolute; right: 0; width: 44px; height: 30px; opacity: 0; cursor: pointer; }
+    .switch { box-sizing: border-box; width: 42px; height: 25px; margin-left: auto; padding: 3px; border: 1px solid #879a90; border-radius: 20px; background: var(--soft); transition: background .2s, border-color .2s; pointer-events: none; }
+    .switch::after { content: ""; display: block; width: 17px; height: 17px; border-radius: 50%; background: white; box-shadow: 0 1px 3px #203c3559; transition: transform .24s cubic-bezier(.2,.8,.2,1); }
+    input:checked + .switch { background: var(--accent); border-color: var(--accent); }
+    input:checked + .switch::after { transform: translateX(17px); }
+    .dark input:checked + .switch::after { background: #20382f; }
+    input:focus-visible + .switch { outline: 3px solid var(--focus, #3972ac); outline-offset: 3px; }
+    @media(max-width: 370px), (max-height: 370px) {
+      header { padding: 16px 16px 12px; } .scene { margin-inline: 15px; }
+      .rows { padding-inline: 16px; } .row { min-height: 49px; }
+    }
+    @media (max-height: 310px) {
+      header { padding-block: 12px 8px; } .scene { aspect-ratio: 3; }
+    }
+  </style>
+</head>
+<body>
+  <main aria-labelledby="title">
+    <header><i data-icon="sliders-horizontal"></i><h1 id="title">偏好设置</h1>
+      <span class="mode"><i data-icon="sun"></i><i data-icon="moon"></i><span id="mode-name">日间</span></span>
+    </header>
+    <figure class="scene">
+      <img src="alpine.webp" alt="群山环绕湖泊的木刻风景画" width="1020" height="340">
+      <figcaption class="notice"><i data-icon="bell"></i>组件预览已就绪</figcaption>
+    </figure>
+    <div class="rows">
+      <label class="row"><i data-icon="bell"></i><strong>接收通知</strong><input id="notify" type="checkbox" role="switch" checked><span class="switch"></span></label>
+      <label class="row"><i data-icon="moon"></i><strong>深色外观</strong><input id="dark" type="checkbox" role="switch"><span class="switch"></span></label>
+    </div>
+  </main>
+  <script>
+    document.querySelector('#notify').onchange = event => {
+      document.querySelector('.notice').setAttribute('aria-hidden', String(!event.target.checked));
+    };
+    document.querySelector('#dark').onchange = event => {
+      const dark = event.target.checked;
+      document.body.classList.toggle('dark', dark);
+      document.querySelector('#mode-name').textContent = dark ? '夜间' : '日间';
+    };
+  </script>
+</body>
+</html>

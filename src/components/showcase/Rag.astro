@@ -1,0 +1,21 @@
+---
+import { icon } from '../../showcase/icons.mjs';
+import { ragSection, sources } from '../../showcase/rag.mjs';
+import { url } from '../../lib/site';
+import postCode from '../../lib/posts.ts?raw';
+import rssCode from '../../pages/rss.xml.js?raw';
+import schemaCode from '../../content.config.ts?raw';
+import '../../showcase/rag.css';
+
+interface Props { standalone?: boolean }
+const { standalone = false } = Astro.props;
+const files = Object.fromEntries(Object.entries({
+  [sources.filter.file]: postCode,
+  [sources.feed.file]: rssCode,
+  [sources.schema.file]: schemaCode,
+}).map(([path, source]) => [path, source.trimEnd().split(/\r?\n/)]));
+---
+<Fragment set:html={ragSection(files, icon, standalone, url('/rag/'))} />
+<script>
+  import '../../showcase/rag-controls.mjs';
+</script>

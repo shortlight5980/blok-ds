@@ -16,7 +16,7 @@ function escapeXml(value: string): string {
 export async function GET(context: APIContext): Promise<Response> {
   const posts = await getPosts();
   const site = context.site ?? new URL(FALLBACK_SITE);
-  const locations = [url('/'), ...posts.map((post) => postPath(post.id))].map(
+  const locations = [url('/'), url('/blog/'), url('/rag/'), ...posts.map((post) => postPath(post.id))].map(
     (path) => new URL(path, site).toString(),
   );
   const entries = locations

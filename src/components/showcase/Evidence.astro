@@ -1,0 +1,40 @@
+---
+import Icon from './Icon.astro';
+import IconButton from './IconButton.astro';
+import { evidence } from '../../showcase/content.mjs';
+import workbench from '../../showcase/assets/quickwidget-workbench.png';
+import preview from '../../showcase/assets/quickwidget-preview-fixture.png';
+import code from '../../showcase/assets/quickwidget-code-fixture.png';
+const images = [workbench, preview, code];
+---
+<dialog class="evidence-dialog" aria-labelledby="evidence-title">
+  <div class="dialog-head"><h2 id="evidence-title">QuickWidget 本地实拍</h2><IconButton name="x" label="关闭" data-close /></div>
+  <div class="evidence-tabs" role="group" aria-label="QuickWidget 实拍">
+    {evidence.slice(1).map((item, i) => <button type="button" data-plate={i} data-image={images[i].src} data-caption={item.caption} data-alt={item.alt}>{item.label}</button>)}
+  </div>
+  <figure>
+    <img data-proof-image alt="" />
+    <figcaption><span data-proof-caption></span>
+      <a href="https://github.com/shortlight5980/blok-ds/issues/57" target="_blank" rel="noreferrer">Issue #57 <Icon name="arrow-up-right" /></a>
+    </figcaption>
+  </figure>
+</dialog>
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('.evidence-dialog')!;
+  const image = dialog.querySelector('img')!;
+  const tabs = [...dialog.querySelectorAll<HTMLButtonElement>('[data-plate]')];
+  function select(tab: HTMLButtonElement) {
+    image.alt = tab.dataset.alt!;
+    image.src = tab.dataset.image!;
+    dialog.querySelector('[data-proof-caption]')!.textContent = tab.dataset.caption!;
+    tabs.forEach(button => button.setAttribute('aria-pressed', String(button === tab)));
+  }
+  tabs.forEach(tab => tab.addEventListener('click', () => select(tab)));
+  document.querySelector('[data-evidence]')!.addEventListener('click', () => { select(tabs[0]); dialog.showModal(); });
+  dialog.querySelector('[data-close]')!.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const box = dialog.getBoundingClientRect();
+    if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+  });
+</script>
