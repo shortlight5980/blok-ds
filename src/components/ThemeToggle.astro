@@ -1,8 +1,8 @@
 ---
-const compact = Astro.slots.has('default');
+import Icon from './showcase/Icon.astro';
 ---
 <button
-  class={compact ? 'icon-btn theme' : 'theme-toggle'}
+  class="mast-theme"
   type="button"
   data-theme-toggle
   hidden
@@ -10,47 +10,29 @@ const compact = Astro.slots.has('default');
   aria-pressed="false"
   title="夜间模式"
 >
-  <slot>
-  <span class="theme-toggle-icon theme-toggle-icon--sun" aria-hidden="true">
-    <svg viewBox="0 0 24 24" focusable="false">
-      <circle cx="12" cy="12" r="4" />
-      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
-    </svg>
-  </span>
-  <span class="theme-toggle-track" aria-hidden="true">
-    <span class="theme-toggle-thumb"></span>
-  </span>
-  <span class="theme-toggle-icon theme-toggle-icon--moon" aria-hidden="true">
-    <svg viewBox="0 0 24 24" focusable="false">
-      <path d="M20.5 15.1A8.5 8.5 0 0 1 8.9 3.5 8.5 8.5 0 1 0 20.5 15.1Z" />
-    </svg>
-  </span>
-  <span class="theme-toggle-label" data-theme-toggle-label>浅色模式</span>
-  </slot>
+  <Icon name="sun" /><Icon name="moon" />
 </button>
 <script>
   const root = document.documentElement;
   const media = matchMedia('(prefers-color-scheme: dark)');
   const toggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]')!;
-  const label = toggle.querySelector('[data-theme-toggle-label]');
-  function sync() {
-    const dark = root.dataset.theme === 'dark';
-    toggle.setAttribute('aria-pressed', String(dark));
-    if (label) label.textContent = dark ? '夜间模式' : '浅色模式';
-  }
   let preference: string | null = null;
-  try { preference = localStorage.getItem('blok-theme'); } catch {}
+  function sync() {
+    const dark = preference === 'dark' || (preference !== 'light' && media.matches);
+    root.dataset.theme = dark ? 'dark' : 'light';
+    toggle.setAttribute('aria-pressed', String(dark));
+  }
+  function restore() {
+    try { preference = localStorage.getItem('blok-theme'); } catch {}
+    sync();
+  }
   toggle.addEventListener('click', () => {
     preference = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    root.dataset.theme = preference;
     try { localStorage.setItem('blok-theme', preference); } catch {}
     sync();
   });
-  media.addEventListener('change', () => {
-    if (preference === 'light' || preference === 'dark') return;
-    root.dataset.theme = media.matches ? 'dark' : 'light';
-    sync();
-  });
-  sync();
+  media.addEventListener('change', sync);
+  window.addEventListener('pageshow', event => { if (event.persisted) restore(); });
+  restore();
   toggle.hidden = false;
 </script>

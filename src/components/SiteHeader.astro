@@ -1,0 +1,29 @@
+---
+import { SITE_TITLE } from '../consts';
+import { url } from '../lib/site';
+import ThemeToggle from './ThemeToggle.astro';
+import '../styles/site-header.css';
+
+interface Props { current?: 'projects' | 'rag' | 'blog' | 'article' }
+const { current } = Astro.props;
+const fromRag = current === 'rag';
+const projects = fromRag ? 'location' : current === 'projects' ? 'page' : undefined;
+const blog = current === 'article' ? 'location' : current === 'blog' ? 'page' : undefined;
+---
+<header class="mast">
+  <a class="mast-skip" href="#main-content">跳到正文</a>
+  <div class="mast-inner">
+    <a class="mast-brand" href={url('/')} aria-label={`${SITE_TITLE} 项目首页`}>
+      <span class="mast-mark" aria-hidden="true">jl</span><span>{SITE_TITLE}</span>
+    </a>
+    <nav class="site-nav" aria-label="站点导航">
+      <a href={fromRag ? `${url('/')}#rag` : url('/')} aria-current={projects} data-rag-home={fromRag || undefined}>
+        项目{projects && <span class="mast-marker" aria-hidden="true"></span>}
+      </a>
+      <a href={url('/blog/')} aria-current={blog}>
+        博客{blog && <span class="mast-marker" aria-hidden="true"></span>}
+      </a>
+    </nav>
+    <ThemeToggle />
+  </div>
+</header>

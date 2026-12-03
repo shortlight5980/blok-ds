@@ -2,7 +2,7 @@
 import { SITE_LANG, SITE_TITLE } from '../consts';
 import { url } from '../lib/site';
 import SiteHead from '../components/SiteHead.astro';
-import ThemeToggle from '../components/ThemeToggle.astro';
+import SiteHeader from '../components/SiteHeader.astro';
 import Icon from '../components/showcase/Icon.astro';
 import '../showcase/showcase.css';
 interface Props { title: string; description: string; standalone?: boolean }
@@ -12,18 +12,8 @@ const { title, description, standalone = false } = Astro.props;
 <html lang={SITE_LANG}>
   <head><SiteHead {title} {description} /></head>
   <body data-rag-standalone={standalone || undefined}>
-    <a class="skip" href={standalone ? '#rag' : '#codemind'}>跳到正文</a>
-    <header class="mast"><div class="wrap navline">
-      <a class="brand" href={url('/')} aria-label={`${SITE_TITLE} 项目首页`}>
-        <span class="brand-mark" aria-hidden="true">jl</span><span>{SITE_TITLE}</span>
-      </a>
-      <nav class="site-nav" aria-label="站点导航">
-        <a href={standalone ? `${url('/')}#rag` : url('/')} aria-current={standalone ? undefined : 'page'} data-rag-home={standalone || undefined}>项目</a>
-        <a href={url('/blog/')}>博客</a>
-      </nav>
-      <div class="nav-end"><ThemeToggle><Icon name="sun" /><Icon name="moon" /></ThemeToggle></div>
-    </div></header>
-    <main><slot /></main>
+    <SiteHeader current={standalone ? 'rag' : 'projects'} />
+    <main id="main-content" tabindex="-1"><slot /></main>
     <footer class="site-footer"><div class="wrap">
       <span>{SITE_TITLE}</span><a href={url('/blog/')}>博客 <Icon name="arrow-right" /></a>
       <a href={url('/rss.xml')}>RSS <Icon name="rss" /></a>

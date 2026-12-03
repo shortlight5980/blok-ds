@@ -1,7 +1,7 @@
 ---
 import { SITE_TITLE, SITE_DESCRIPTION, SITE_LANG } from '../consts';
 import SiteHead from '../components/SiteHead.astro';
-import ThemeToggle from '../components/ThemeToggle.astro';
+import SiteHeader from '../components/SiteHeader.astro';
 import { url } from '../lib/site';
 import '../styles/global.css';
 
@@ -10,10 +10,8 @@ interface Props {
   description?: string;
   noindex?: boolean;
   type?: 'website' | 'article';
-  /** 博客目录以站点名为标题，保留原来的阅读版心。 */
+  /** 博客目录使用桌面背景动画。 */
   catalog?: boolean;
-  /** 文章页隐藏站点页头，直接从文章标题开始。 */
-  header?: boolean;
 }
 
 const {
@@ -22,8 +20,8 @@ const {
   noindex = false,
   type = 'website',
   catalog = false,
-  header = true,
 } = Astro.props;
+const current = catalog ? 'blog' : type === 'article' ? 'article' : undefined;
 ---
 
 <!doctype html>
@@ -33,31 +31,9 @@ const {
   </head>
   <body>
     <slot name="page-background" />
-    <div class:list={{ site: true, 'site--no-header': !header, 'site--home': catalog }}>
-      {header ? (
-        <header class="site-header">
-          <div class="site-identity">
-            {catalog ? (
-              <h1 class="site-title">{SITE_TITLE}</h1>
-            ) : (
-              <a class="site-title" href={url('/')}>{SITE_TITLE}</a>
-            )}
-            <p class="site-description">{SITE_DESCRIPTION}</p>
-          </div>
-          <nav aria-label="站点导航">
-            <a href={url('/')}>项目</a>
-            <a href={url('/blog/')} aria-current={catalog ? 'page' : undefined}>博客</a>
-            <a href={url('/rss.xml')}>RSS</a>
-            <ThemeToggle />
-          </nav>
-        </header>
-      ) : (
-        <div class="site-toolbar">
-          <ThemeToggle />
-        </div>
-      )}
-
-      <main>
+    <SiteHeader current={current} />
+    <div class:list={{ site: true, 'site--home': catalog }}>
+      <main id="main-content" tabindex="-1">
         <slot />
       </main>
 
