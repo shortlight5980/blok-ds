@@ -18,7 +18,6 @@
 }
 
 :root {
-  scrollbar-gutter: stable;
   --mast-paper: light-dark(#faf6e9, #222b24);
   --mast-ink: light-dark(#273b31, #f3edd7);
   --mast-muted: light-dark(#626b58, #c0c3ac);
@@ -111,21 +110,30 @@
 }
 .mast-skip:not(:focus) { clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; padding: 0; }
 
+@media (min-width: 701px) and (hover: hover) and (pointer: fine) {
+  :root { scrollbar-gutter: stable; }
+}
 @media (max-width: 1050px) {
   .mast-inner { width: calc(100% - 68px); gap: 38px; }
 }
 @media (max-width: 700px) {
-  .mast-inner { width: calc(100% - 36px); height: 52px; gap: 22px; }
-  .mast-brand { gap: 6px; font-size: 17px; }
-  .mast-mark { width: 24px; height: 24px; font-size: 21px; }
-  .site-nav { gap: 15px; }
-  .site-nav a { font-size: 12px; }
-  .mast-marker { bottom: 9px; }
-}
-@media (max-width: 370px) {
-  .mast-inner { width: calc(100% - 24px); gap: 10px; }
-  .mast-brand { font-size: 15px; }
-  .site-nav { gap: 10px; }
+  .mast-inner {
+    width: 100%;
+    height: 56px;
+    padding-inline: max(18px, env(safe-area-inset-left)) max(8px, env(safe-area-inset-right));
+    gap: 8px;
+  }
+  .mast-brand { min-height: 44px; gap: 7px; font-size: 18px; }
+  .mast-mark { width: 26px; height: 26px; font-size: 22px; }
+  .site-nav { flex: 0 1 128px; gap: 0; margin-inline-start: auto; }
+  .site-nav a {
+    flex: 1;
+    min-width: 44px;
+    justify-items: center;
+    font-size: 14px;
+  }
+  .mast-marker { width: 2em; margin-inline: auto; bottom: 8px; }
+  .mast-theme { flex: none; margin-inline-start: 0; }
 }
 @media (max-height: 620px) and (min-width: 701px) {
   .mast-inner { height: 48px; }
