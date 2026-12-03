@@ -14,9 +14,6 @@
   --ocean-fish: rgba(86, 96, 108, 0.34);
   --ocean-current: rgba(110, 118, 128, 0.2);
   --ocean-ripple: rgba(82, 91, 102, 0.38);
-  --theme-toggle-shift: 0rem;
-  --theme-toggle-sun-opacity: 1;
-  --theme-toggle-moon-opacity: 0.5;
 
   --serif: "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", "STSong",
     "SimSun", Georgia, "Times New Roman", serif;
@@ -43,9 +40,6 @@
   --ocean-fish: rgba(174, 190, 206, 0.28);
   --ocean-current: rgba(144, 160, 176, 0.16);
   --ocean-ripple: rgba(186, 204, 222, 0.36);
-  --theme-toggle-shift: 1rem;
-  --theme-toggle-sun-opacity: 0.5;
-  --theme-toggle-moon-opacity: 1;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -65,9 +59,6 @@
     --ocean-fish: rgba(174, 190, 206, 0.28);
     --ocean-current: rgba(144, 160, 176, 0.16);
     --ocean-ripple: rgba(186, 204, 222, 0.36);
-    --theme-toggle-shift: 1rem;
-    --theme-toggle-sun-opacity: 0.5;
-    --theme-toggle-moon-opacity: 1;
   }
 }
 
@@ -174,147 +165,38 @@ a:hover {
   }
 }
 
-.site-header {
+.catalog-heading {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 1.5rem;
+  margin-bottom: 1.75rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--rule);
 }
 
-.site-identity {
-  min-width: 0;
-}
-
-.site-title {
+.catalog-heading h1 {
   margin: 0;
   font-family: var(--serif);
-  font-size: clamp(1.5rem, 4vw, 1.9rem);
+  font-size: 1.9rem;
   font-weight: 600;
   line-height: 1.3;
-  letter-spacing: 0.02em;
 }
 
-.site-description {
-  margin: 0.45rem 0 0;
-  color: var(--muted);
-  font-size: 0.9rem;
-  line-height: 1.6;
-}
-
-.site-header nav {
-  flex: none;
-  display: flex;
-  align-items: center;
-  gap: 1.25rem;
-  font-size: 0.85rem;
-  color: var(--muted);
-}
-
-.site-header nav a {
-  transition: color 0.15s ease;
-}
-
-.site-header nav a:hover {
-  color: var(--accent);
-}
-
-.site-toolbar {
-  display: flex;
-  justify-content: flex-end;
-  margin-bottom: 1.5rem;
-}
-
-.theme-toggle[hidden] {
-  display: none;
-}
-
-.theme-toggle {
+.catalog-heading a {
   display: inline-flex;
   align-items: center;
-  gap: 0.25rem;
-  min-height: 2rem;
-  padding: 0.2rem 0.3rem;
-  border: 1px solid transparent;
-  border-radius: 999px;
-  background: transparent;
+  gap: 0.4rem;
+  min-height: 2.75rem;
   color: var(--muted);
-  font: inherit;
-  cursor: pointer;
-  transition: background-color 0.25s ease, color 0.25s ease;
+  font-size: 0.85rem;
 }
 
-.theme-toggle:hover {
-  background: var(--code-bg);
-  color: var(--accent);
-}
-
-.theme-toggle-icon {
-  display: grid;
-  flex: none;
-  width: 0.8rem;
-  height: 0.8rem;
-  transition: opacity 0.25s ease, transform 0.25s ease;
-}
-
-.theme-toggle-icon svg {
-  width: 100%;
-  height: 100%;
-  fill: none;
-  stroke: currentColor;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 1.8;
-}
-
-.theme-toggle-icon--sun {
-  opacity: var(--theme-toggle-sun-opacity);
-}
-
-.theme-toggle-icon--moon {
-  opacity: var(--theme-toggle-moon-opacity);
-}
-
-.theme-toggle-track {
-  display: flex;
-  align-items: center;
-  width: 2.25rem;
-  height: 1.25rem;
-  padding-inline: 0.15rem;
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  background: var(--rule);
-}
-
-.theme-toggle-thumb {
-  display: block;
-  width: 0.95rem;
-  height: 0.95rem;
-  border: 1px solid var(--accent);
-  border-radius: 50%;
-  background: var(--bg);
-  transform: translateX(var(--theme-toggle-shift));
-  transition: background-color 0.25s ease, transform 0.25s ease;
-}
-
-.theme-toggle-label {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
+.catalog-heading a:hover { color: var(--accent); }
+.catalog-heading svg { width: 14px; height: 14px; }
 
 main {
   flex: 1;
-  margin-top: 3.5rem;
-}
-
-.site--no-header main {
-  margin-top: 0;
 }
 
 .post-list {
@@ -760,21 +642,8 @@ main {
     padding: 2rem 1.25rem 3rem;
   }
 
-  .site-header {
-    gap: 0.75rem;
-  }
-
-  .site-header nav {
-    gap: 0.5rem;
-  }
-
-  main {
-    margin-top: 2.8rem;
-  }
-
-  .site--no-header main {
-    margin-top: 0;
-  }
+  .catalog-heading { margin-bottom: 1.25rem; padding-bottom: 0.65rem; }
+  .catalog-heading h1 { font-size: 1.6rem; }
 
   .post-list-text {
     column-gap: 1rem;
